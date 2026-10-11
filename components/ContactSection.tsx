@@ -33,7 +33,7 @@ export function ContactSection() {
                 <h3 className="text-emerald-400 font-mono text-sm">Availability</h3>
               </div>
               <p className="text-sm text-gray-300 font-mono leading-relaxed">
-                Open to internships &amp; part-time remote roles (Cybersecurity, AI). I&apos;m flexible for collaborations, part-time work, and knowledge-sharing initiatives.
+                 Open to security engineering and AI systems roles, internships, and thoughtful collaborations. I&apos;m especially interested in work involving agentic systems, AppSec, and security infrastructure.
               </p>
             </div>
 

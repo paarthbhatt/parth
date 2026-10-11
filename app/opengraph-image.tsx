@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Parth Bhatt — Security Architect & AI Safety Engineer'
+export const alt = 'Parth Bhatt — Security Engineer & AI Systems Builder'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -66,7 +66,7 @@ export default function OpengraphImage() {
             marginTop: 18,
           }}
         >
-          Security Architect &amp; AI Safety Engineer
+          Security Engineer &amp; AI Systems Builder
         </div>
 
         <div
@@ -89,7 +89,7 @@ export default function OpengraphImage() {
             color: '#22d3ee',
           }}
         >
-          parth-xi.vercel.app
+          parthbhatt.tech
         </div>
       </div>
     ),

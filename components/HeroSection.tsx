@@ -68,13 +68,13 @@ export function HeroSection({
         <div className="hero-stagger-3 mb-6 sm:mb-7 md:mb-8 lg:mb-10">
           <RotatingGlitchText
             items={[
-              "Security Architect • AI Safety Engineer",
-              "Ex-DRDO (SAG) • Built self-defending pipelines",
-              "Certified AI Security Officer • AI Threat Hunter • AI Trust Practitioner",
-              "I don't just find vulnerabilities — I architect the defenses.",
-              "Entropy Firewall • Robin Agent • SecretVault",
+              "Security Engineer • AI Systems Builder",
+              "Former DRDO (SAG) Cybersecurity Intern",
+              "Building LLM security tools, agent runtimes, and AppSec infrastructure",
+              "I build systems that make AI software easier to inspect and trust.",
+              "Entropy Firewall • Agentyc • SecretVault",
               "Top 6% TryHackMe • 4× Hackathon Winner",
-              "arcX Threat Intel Analyst • Cisco Certified • GitHub Certified",
+              "CAISO • CAIT • CATP • arcX Threat Intel Analyst",
             ]}
           />
         </div>
@@ -89,7 +89,7 @@ export function HeroSection({
           />
           <br />
           <Typewriter
-            text="[INFO] AppSec • AI Safety • DevSecOps • Threat Intelligence"
+            text="[INFO] AI Security • Agentic Systems • AppSec • Security Infrastructure"
             delay={700}
             speed={18}
             className="font-mono text-cyan-400 text-[10px] sm:text-xs md:text-sm"

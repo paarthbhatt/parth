@@ -41,20 +41,20 @@ export function AboutSection() {
                 <div className="flex items-start gap-2 sm:gap-3">
                   <span className="text-emerald-500 flex-shrink-0">[✦]</span>
                   <p className="text-gray-300 leading-relaxed">
-                    I build self-defending software pipelines and automated security agents. A former <span className="text-cyan-400 font-semibold">DRDO (SAG)</span> intern, I specialize in identifying execution flaws in AI/LLM integrations and building low-latency defensive tooling. <span className="text-emerald-400">Certified AI Security Officer (CAISO)</span> · <span className="text-emerald-400">Certified AI Threat Hunter</span>. <span className="text-emerald-400">4× hackathon winner</span>. <span className="text-emerald-400">Top 6% on TryHackMe</span>.
+                     I’m a cybersecurity engineer-in-training who builds systems around a simple question: what happens when software is allowed to act on its own? I’ve worked on web application security, LLM firewalls, agent runtimes, and security tooling. I was a <span className="text-cyan-400 font-semibold">DRDO (SAG)</span> cybersecurity intern, and I’m building AI-security systems that make agent behavior more observable and controllable.
                   </p>
                 </div>
                 <div className="flex items-start gap-2 sm:gap-3">
                   <span className="text-emerald-500 flex-shrink-0">[✦]</span>
                   <p className="text-gray-300 leading-relaxed">
-                    From enterprise LLM firewalls to autonomous vulnerability scanners, I engineer systems that are hardened by design and keep improving. I don&apos;t just find vulnerabilities — I architect the defenses.
+                     I like working close to the implementation: reading the code, testing the assumptions, and turning a security idea into something a developer can run. My current focus is agentic systems, security automation, and the infrastructure between an AI model and the actions it is allowed to take.
                   </p>
                 </div>
               </div>
 
               <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-emerald-500/30">
                 <p className="text-[10px] sm:text-xs font-mono text-emerald-400/90">
-                  <span className="motion-safe:animate-pulse">●</span> STATUS: [ACTIVE] | MODE: [SECURITY-ARCHITECT] | CERTIFIED: [CAISO · CAIT · CATP]
+                   <span className="motion-safe:animate-pulse">●</span> STATUS: [ACTIVE] | MODE: [SECURITY ENGINEER / AI SYSTEMS] | CERTIFIED: [CAISO · CAIT · CATP]
                 </p>
               </div>
             </div>

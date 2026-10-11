@@ -8,9 +8,9 @@ import { SITE_URL } from '@/lib/site'
 import { contactInfo, socialLinks } from '@/lib/data'
 import './globals.css'
 
-const TITLE = 'Parth Bhatt | Security Architect & AI Safety Engineer'
+const TITLE = 'Parth Bhatt | Security Engineer & AI Systems Builder'
 const DESCRIPTION =
-  'Portfolio of Parth Bhatt – Security Architect, AI Safety Engineer, and ex-DRDO (SAG) Security Intern. Building self-defending software pipelines, LLM firewalls, and autonomous security agents. CAISO & CAIT certified. B.Tech student from New Delhi.'
+  'Portfolio of Parth Bhatt – cybersecurity engineer and AI systems builder. Former DRDO (SAG) intern, building LLM security tooling, agent runtimes, and application-security infrastructure.'
 
 export const viewport: Viewport = {
   themeColor: '#000000',
@@ -26,8 +26,10 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     'Parth Bhatt',
-    'Security Architect',
-    'AI Safety Engineer',
+    'Security Engineer',
+    'AI Systems Builder',
+    'Agentic Systems',
+    'AI Security',
     'Cybersecurity',
     'Ethical Hacking',
     'Penetration Testing',
@@ -41,7 +43,8 @@ export const metadata: Metadata = {
     'arcX Threat Intelligence',
     'GitHub Foundations',
     'LLM Firewall',
-    'Autonomous Security Agent',
+    'Agent Runtime Security',
+    'Security Automation',
     'New Delhi',
   ],
   authors: [{ name: contactInfo.name, url: SITE_URL }],
@@ -145,7 +148,8 @@ const personJsonLd = {
   ],
   knowsAbout: [
     'Application Security',
-    'AI Safety',
+    'AI Security',
+    'Agentic Systems',
     'Threat Intelligence',
     'Penetration Testing',
     'DevSecOps',
@@ -176,7 +180,7 @@ export default function RootLayout({
         <ScrollProgress />
         <CursorGlow />
         {children}
-        <Analytics />
+        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

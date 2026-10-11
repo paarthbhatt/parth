@@ -28,7 +28,7 @@ type WorldScene = {
 const SCENES: WorldScene[] = [
   { id: "boot", name: "ORIGIN", sys: "SYS.BOOT", status: "IDENTITY CONFIRMED", label: "Identity" },
   { id: "experience", name: "SUBROUTINE", sys: "OPS.HISTORY", status: "TIMELINE LOADED", label: "Experience" },
-  { id: "projects", name: "ARSENAL", sys: "BUILD.DECK", status: "9 MODULES ARMED", label: "Projects" },
+  { id: "projects", name: "ARSENAL", sys: "BUILD.DECK", status: "6 BUILDS SELECTED", label: "Projects" },
   { id: "writeups", name: "SIGNALS", sys: "INTEL.FEED", status: "3 REPORTS INDEXED", label: "Write-ups" },
   { id: "skills", name: "STACK", sys: "CAP.MATRIX", status: "21 SKILLS MAPPED", label: "Skills" },
   { id: "certifications", name: "VAULT", sys: "CRED.STORE", status: "7 CREDENTIALS VERIFIED", label: "Credentials" },
@@ -103,9 +103,9 @@ function BootScene({ onSkip }: { onSkip?: () => void }) {
       <h1 className="sw-boot-name">
         <NameDisplay glitch={false} />
       </h1>
-      <p className="sw-boot-role">SECURITY ARCHITECT × AI SAFETY ENGINEER</p>
+      <p className="sw-boot-role">SECURITY ENGINEER × AI SYSTEMS BUILDER</p>
       <p className="sw-boot-sub">
-        Ex-DRDO (SAG) · CAISO · CAIT · CATP · arcX · 4× Hackathon Winner · Top 6% TryHackMe
+        Former DRDO (SAG) intern · AI security tooling · 4× Hackathon Winner · Top 6% TryHackMe
       </p>
       {onSkip && (
         <button type="button" className="sw-cta sw-boot-skip" onClick={onSkip}>
@@ -160,10 +160,10 @@ function ProjectsScene() {
       <div className="sw-card">
         <p className="sw-card-eyebrow">BUILD.DECK · FLAGSHIP</p>
         <h2 className="sw-card-title">Entropy Firewall</h2>
-        <p className="sw-card-when">AI Security &amp; Firewall</p>
+        <p className="sw-card-when">LLM Security Firewall</p>
         <p className="sw-card-body">
-          Proactive LLM firewall defending autonomous AI agents against prompt injection and
-          execution exploits.
+          Open-source firewall for prompt injection, indirect injection, PII leakage, jailbreaks,
+          and unsafe model output.
         </p>
         <a
           className="sw-cta"
@@ -176,10 +176,11 @@ function ProjectsScene() {
       </div>
       <div className="sw-row">
         {[
-          ["Robin Security Agent", "Autonomous AI Agent"],
+          ["Agentyc / Agent Sentinel", "Agent Runtime Security"],
+          ["Guardiant Security", "AppSec & Threat Intelligence"],
           ["Atreides Framework", "AI Agent Architecture"],
-          ["Guardiant Security", "AppSec & Active Shield"],
-          ["Batcomputer", "Security Command Center"],
+          ["SecretVault", "Secrets & Key Management"],
+          ["WHOIS Lookup CLI", "Threat Intelligence"],
         ].map(([title, tag]) => (
           <div key={title} className="sw-chip">
             <span className="sw-chip-key">{title}</span>
@@ -188,7 +189,7 @@ function ProjectsScene() {
         ))}
       </div>
       <p className="sw-link-hint">
-        all 9 modules in the terminal below <span aria-hidden="true">↓</span>
+        six selected builds in the terminal below <span aria-hidden="true">↓</span>
       </p>
     </div>
   )
@@ -344,7 +345,7 @@ function ContactScene() {
         <p className="sw-card-eyebrow">COMMS.OPEN · UPLINK</p>
         <h2 className="sw-card-title">Channel open.</h2>
         <p className="sw-card-body">
-          New Delhi · available for immediate start. Hire me, read my pitch, or grab the résumé —
+          New Delhi · open to security engineering and AI systems roles. Read my work, hire me, or grab the résumé —
           the full terminal is one scroll away.
         </p>
         <div className="sw-cta-row">

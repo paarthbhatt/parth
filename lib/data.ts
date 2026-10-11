@@ -177,114 +177,63 @@ export const achievementsData = [
 export const securityProjectsData = [
   {
     title: "Entropy Firewall",
-    tag: "AI Security & Firewall",
+    tag: "LLM Security Firewall",
     img: "/entropy-firewall.webp",
-    description: "Advanced LLM firewall solution offering proactive defense for autonomous agents and large language models.",
+    description: "Open-source firewall for prompt injection, indirect injection, PII leakage, jailbreaks, and unsafe model output.",
     url: "https://github.com/paarthbhatt/entropy-firewall",
     sourceUrl: "https://github.com/paarthbhatt/entropy-firewall",
   },
   {
-    title: "Robin Security Agent",
-    tag: "Autonomous AI Agent",
-    img: "/robin-security.webp",
-    description: "Autonomous AI security agent designed for proactive vulnerability assessment and threat mitigation.",
-    url: "https://github.com/paarthbhatt/robin-security-agent",
-    sourceUrl: "https://github.com/paarthbhatt/robin-security-agent",
+    title: "Agentyc / Agent Sentinel",
+    tag: "Agent Runtime Security",
+    img: "/agentyc-preview.webp",
+    description: "Security-focused control plane for autonomous agents: policy checks, tenant-scoped telemetry, incidents, and investigations.",
+    url: "https://github.com/paarthbhatt/Agentyc",
+    sourceUrl: "https://github.com/paarthbhatt/Agentyc",
+  },
+  {
+    title: "Guardiant Security",
+    tag: "AppSec & Threat Intelligence",
+    img: "/guardiant-preview.webp",
+    description: "A security operations surface for application vulnerability monitoring, threat intelligence, and active defense workflows.",
+    url: "https://guardiant-website.vercel.app/",
   },
   {
     title: "Atreides Framework",
     tag: "AI Agent Architecture",
     img: "/atreides-preview.webp",
-    description: "Autonomous agent execution framework featuring long-context memory compaction and threat-resilient workflow isolation.",
+    description: "An agent execution architecture focused on long-context workflows, memory handling, and safer tool orchestration.",
     url: "https://atreides-web-liard.vercel.app/",
-    sourceUrl: "https://github.com/paarthbhatt/Atreides",
-  },
-  {
-    title: "Guardiant Security",
-    tag: "AppSec & Active Shield",
-    img: "/guardiant-preview.webp",
-    description: "Enterprise vulnerability monitoring & threat intelligence platform for active application defense.",
-    url: "https://guardiant-website.vercel.app/",
-    sourceUrl: "https://github.com/paarthbhatt/Guardiant",
-  },
-  {
-    title: "Agentyc Framework",
-    tag: "AI Security & Agent Ops",
-    img: "/agentyc-preview.webp",
-    description: "Security-first agentic automation framework designed for agent workflow orchestration and threat containment.",
-    url: "https://github.com/paarthbhatt/Agentyc",
-    sourceUrl: "https://github.com/paarthbhatt/Agentyc",
-  },
-  {
-    title: "Batcomputer",
-    tag: "Security Command Center",
-    img: "/batcomputer.webp",
-    description: "Centralized security command center and dashboard for analyzing and responding to threat telemetry.",
-    url: "https://github.com/paarthbhatt/Batcomputer",
-    sourceUrl: "https://github.com/paarthbhatt/Batcomputer",
   },
   {
     title: "SecretVault",
-    tag: "Security & Encryption",
+    tag: "Secrets & Key Management",
     img: "/secure-app-prototype.webp",
-    description: "Enterprise-grade API key management with AES encryption and zero-knowledge architecture.",
+    description: "A focused API-key management build exploring encrypted storage, access boundaries, and safer secret handling.",
     url: "https://github.com/paarthbhatt/SecretVault",
     sourceUrl: "https://github.com/paarthbhatt/SecretVault",
   },
   {
     title: "WHOIS Lookup Tool",
-    tag: "Threat Intelligence",
+    tag: "Threat Intelligence CLI",
     img: "/threat-intel-parser.webp",
     description: "Python CLI for bulk domain WHOIS lookups with parallel processing and rate-limiting.",
     url: "https://github.com/paarthbhatt/Whois-Lookup-Terminal-Tool",
     sourceUrl: "https://github.com/paarthbhatt/Whois-Lookup-Terminal-Tool",
-  },
-  {
-    title: "SurveillanceOps",
-    tag: "Security Monitoring",
-    img: "/ai-camera.webp",
-    description: "Enterprise surveillance platform with real-time detection and encrypted analytics.",
-    url: "https://surveillance-platform-updated.vercel.app/",
-    sourceUrl: "https://surveillance-platform-updated.vercel.app/",
   },
 ]
 
 /** Secondary / collapsed web and research projects shown as compact hyperlinked badges */
 export const collapsedProjectsData = [
   {
-    title: "Netflix Clone (DRDO Edition)",
-    tag: "Full-Stack Web App",
-    url: "https://netflix-drdo.vercel.app/",
-  },
-  {
-    title: "Entropy Website",
-    tag: "Web Ecosystem",
-    url: "https://github.com/paarthbhatt/entropy-website",
-  },
-  {
     title: "Delhi Smart City Dashboard",
     tag: "Data Visualization",
     url: "https://delhi-smart-city.vercel.app/",
   },
   {
-    title: "STEM Code Lab",
-    tag: "Educational Platform",
-    url: "https://stem-codelab.vercel.app/",
-  },
-  {
-    title: "AI-Based Camera",
-    tag: "Computer Vision",
-    url: "https://circuitech-ai-based-camera.vercel.app/main.html",
-  },
-  {
     title: "Eco Track",
     tag: "Environmental Tracker",
     url: "https://eco-track-chi.vercel.app/",
-  },
-  {
-    title: "Netflix ML Dataset Analysis",
-    tag: "Data Science / ML",
-    url: "https://github.com/paarthbhatt/Netflix-data-files",
   },
   {
     title: "Star Trek Project",
@@ -392,14 +341,14 @@ export const ctfProfiles = {
 
 export const contactInfo = {
   name: "Parth Bhatt",
-  jobTitle: "Security Architect & AI Safety Engineer",
+  jobTitle: "Security Engineer & AI Systems Builder",
   email: "paarthbhatt37@gmail.com",
   /** E.164, used for the tel: href */
   phone: "+918920948990",
   /** Human-readable form shown in the UI */
   phoneDisplay: "+91 8920948990",
   location: "New Delhi, INDIA",
-  availability: "Available for immediate start",
+  availability: "Open to security and AI systems roles",
   resume: "/Parth_Resume.pdf",
 } as const
 
@@ -420,5 +369,4 @@ export const contactInterests = [
 
 /** Shown in the "My pitch" modal. */
 export const pitchStatement =
-  "In a landscape of rapidly evolving AI risks, I combine offensive security auditing with proactive infrastructure engineering. I specialize in developing resilient agentic workflows — implementing custom Write-Ahead Logging (WAL) and memory-compaction protocols for long-context stability. My focus is building systems that are hardened by design, observable, and self-improving. I don't just prompt; I architect the backbone of the next generation of autonomous intelligence."
-
+  "I build security systems for software that uses AI: agent runtimes, LLM integrations, and developer tooling. My work sits between offensive testing and infrastructure engineering — I look for how systems fail, then build the controls, telemetry, and workflows that make them safer. I’m especially interested in agentic systems, security automation, and the practical gap between a promising demo and something a team can trust."

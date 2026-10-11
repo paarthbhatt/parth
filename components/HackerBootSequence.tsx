@@ -6,23 +6,20 @@ import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion"
 
 const bootSequence = [
   { delay: 0, kind: "cmd", text: "whoami" },
-  { delay: 150, kind: "out", text: "parth_bhatt" },
-  { delay: 300, kind: "cmd", text: "hostname" },
-  { delay: 450, kind: "out", text: "parth-bhatt.dev" },
-  { delay: 600, kind: "cmd", text: "uname -srv" },
-  { delay: 750, kind: "out", text: "Linux 6.x #1337 SMP x86_64" },
-  { delay: 900, kind: "cmd", text: "ls modules" },
-  { delay: 1050, kind: "out", text: "skills.sys  certs.sys  projects.sys" },
-  { delay: 1200, kind: "cmd", text: "./scanner --capabilities --fast" },
-  { delay: 1350, kind: "out", text: "capabilities: ThreatIntel ✓  Cybersecurity ✓  WebSec ✓" },
-  { delay: 1550, kind: "cmd", text: "systemctl start portfolio.target" },
-  { delay: 1750, kind: "out", text: "mounting world.......... [ OK ]" },
-  { delay: 1950, kind: "out", text: "launching experience.... [ OK ]" },
+  { delay: 100, kind: "out", text: "parth_bhatt" },
+  { delay: 200, kind: "cmd", text: "hostname" },
+  { delay: 300, kind: "out", text: "parthbhatt.tech" },
+  { delay: 400, kind: "cmd", text: "ls modules" },
+  { delay: 500, kind: "out", text: "security.sys  agents.sys  systems.sys" },
+  { delay: 650, kind: "cmd", text: "./scanner --capabilities --fast" },
+  { delay: 800, kind: "out", text: "AI Security ✓  AppSec ✓  Agentic Systems ✓" },
+  { delay: 1000, kind: "cmd", text: "systemctl start portfolio.target" },
+  { delay: 1150, kind: "out", text: "mounting portfolio.......... [ OK ]" },
 ] satisfies Array<{ delay: number; kind: "cmd" | "out"; text: string }>
 
 const LAST_DELAY = bootSequence[bootSequence.length - 1].delay
 /** Status line dwell, then the CRT power-off hands off to the live site. */
-const LAUNCH_DELAY = LAST_DELAY + 400
+const LAUNCH_DELAY = LAST_DELAY + 200
 const EXIT_DURATION = 650
 
 export function HackerBootSequence({ onProceed }: { onProceed: () => void }) {
@@ -82,7 +79,7 @@ export function HackerBootSequence({ onProceed }: { onProceed: () => void }) {
   useEffect(() => {
     if (prefersReducedMotion) {
       setCurrentLine(bootSequence.length - 1)
-      const t = setTimeout(beginExit, 900)
+      const t = setTimeout(beginExit, 120)
       return () => clearTimeout(t)
     }
 
@@ -193,7 +190,14 @@ export function HackerBootSequence({ onProceed }: { onProceed: () => void }) {
           <span className={launching ? "text-cyan-300" : "text-emerald-400/80"}>
             {launching ? "status: ALL SYSTEMS OPERATIONAL — LAUNCHING…" : "status: boot in progress…"}
           </span>
-          <span className="hidden sm:inline text-emerald-500/60">[ESC / click to skip]</span>
+          <button
+            type="button"
+            onClick={beginExit}
+            className="rounded border border-emerald-500/40 px-2 py-1 text-[10px] text-emerald-300 transition-colors hover:border-emerald-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            aria-label="Skip intro and open portfolio"
+          >
+            [SKIP TO PORTFOLIO]
+          </button>
           <span aria-hidden="true" className={launching ? "text-cyan-300 motion-safe:animate-pulse" : "text-emerald-500"}>
             {launching ? "▮▮▮▮" : "▊"}
           </span>

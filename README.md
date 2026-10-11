@@ -1,21 +1,20 @@
 # 🛡️ Parth Bhatt — Portfolio & Security Workspace
 
-> **Security Architect & AI Safety Engineer** | **Cyber Security Intern @ DRDO (SAG)** | **4× Hackathon Winner** | **Top 6% TryHackMe**
+> **Security Engineer & AI Systems Builder** | **Former Cybersecurity Intern @ DRDO (SAG)** | **4× Hackathon Winner** | **Top 6% TryHackMe**
 
-Live Portfolio: [https://parth-xi.vercel.app](https://parth-xi.vercel.app)
+Live Portfolio: [https://parthbhatt.tech](https://parthbhatt.tech)
 
 ---
 
 ## 📌 Overview
 
-This repository contains the source code for my cybersecurity and security engineering portfolio, built using **Next.js 15 (App Router)**, **React 18**, **TypeScript**, and **Tailwind CSS v4**.
+This repository contains the source code for my cybersecurity and AI-systems portfolio, built using **Next.js 15 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
 Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring interactive terminal boot sequences, Matrix code rain, CRT scanline overlays, responsive visual telemetry, and custom cursor spotlight effects — this platform highlights my work in:
 
-- **AI Safety & Agentic Security Frameworks** (Entropy Firewall, Atreides, Agentyc)
-- **Autonomous Security Agents & Vulnerability Scanners** (Robin Security Agent, Guardiant)
-- **Threat Intelligence Telemetry & CLI Tools** (Batcomputer, WHOIS Lookup CLI)
-- **Application Security & Web Penetration Testing** (DRDO SAG Internship, SecretVault)
+- **LLM security and agent runtime controls** (Entropy Firewall, Agentyc / Agent Sentinel)
+- **Security infrastructure and developer tooling** (SecretVault, WHOIS Lookup CLI)
+- **Application security and web penetration testing** (DRDO SAG internship and independent research)
 
 ---
 
@@ -36,17 +35,16 @@ Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring inte
 ## 🚀 Featured Security Engineering Projects
 
 ### 🛡️ AI & Agentic Security
-- **[Entropy Firewall](https://github.com/paarthbhatt/entropy-firewall)** — Proactive LLM firewall defending autonomous AI agents against prompt injection and execution exploits.
-- **[Robin Security Agent](https://github.com/paarthbhatt/robin-security-agent)** — Autonomous AI security agent designed for automated vulnerability assessment and mitigation.
-- **[Atreides Framework](https://atreides-web-liard.vercel.app/)** ([Source](https://github.com/paarthbhatt/Atreides)) — High-performance AI agent execution architecture with memory compaction & threat containment.
-- **[Guardiant Security](https://guardiant-website.vercel.app/)** ([Source](https://github.com/paarthbhatt/Guardiant)) — Enterprise AppSec platform for continuous vulnerability scanning and incident response.
-- **[Agentyc](https://github.com/paarthbhatt/Agentyc)** — Security-first automation framework for agent workflow orchestration.
+- **[Entropy Firewall](https://github.com/paarthbhatt/entropy-firewall)** — Open-source LLM security firewall with pattern, semantic, multi-turn, indirect-injection, and output-safety layers.
+- **[Agentyc / Agent Sentinel](https://github.com/paarthbhatt/Agentyc)** — Security-focused runtime control plane for autonomous agents with policy checks, tenant-scoped telemetry, incidents, and investigation workflows.
+- **[Guardiant Security](https://guardiant-website.vercel.app/)** — AppSec and threat-intelligence surface for vulnerability monitoring and active defense workflows.
+- **[Atreides Framework](https://atreides-web-liard.vercel.app/)** — Agent execution architecture focused on long-context workflows, memory handling, and safer tool orchestration.
 
-### 🛰️ Threat Intelligence & Defense
-- **[Batcomputer](https://github.com/paarthbhatt/Batcomputer)** — Centralized security command center dashboard for threat telemetry analysis.
-- **[SecretVault](https://github.com/paarthbhatt/SecretVault)** — Zero-knowledge key management platform powered by AES encryption.
+### 🛰️ Security Tooling
+- **[SecretVault](https://github.com/paarthbhatt/SecretVault)** — API-key management prototype exploring encrypted storage, access boundaries, and safer secret handling.
 - **[WHOIS Lookup CLI](https://github.com/paarthbhatt/Whois-Lookup-Terminal-Tool)** — Parallelized Python CLI for bulk domain WHOIS lookups and threat intel parsing.
-- **[SurveillanceOps](https://surveillance-platform-updated.vercel.app/)** — Real-time surveillance platform with encrypted detection analytics.
+
+Some startup and private builds are intentionally not listed here. The public portfolio only links work that is available for a recruiter to inspect.
 
 ---
 
@@ -69,8 +67,8 @@ parth/
 ├── components/
 │   ├── HackerBootSequence   # Terminal boot intro with ASCII banner & Matrix rain
 │   ├── HeroSection          # Hero viewport with avatar, gradient name, rotating text
-│   ├── AboutSection         # DRDO SAG profile & security-architect identity
-│   ├── ProjectsSection      # Featured security grid & collapsed secondary repos
+│   ├── AboutSection         # DRDO SAG profile & security-engineer identity
+│   ├── ProjectsSection      # Selected public builds & supporting work
 │   ├── WriteupsSection      # Technical write-ups & CTF analysis showcase
 │   ├── ExperienceSection    # Timeline log of DRDO SAG, Cisco, & tech roles
 │   ├── CertificationsSection# 2-Tier certification layout (Highlight vs Badges)
@@ -85,7 +83,7 @@ parth/
 │
 ├── lib/
 │   ├── data.ts              # Centralized single source of truth for portfolio data
-│   └── utils.ts             # Tailwind class merge helper (`cn`)
+│   └── site.ts              # Canonical public domain used by metadata and SEO routes
 │
 ├── public/                  # Project preview screenshots & static assets
 ├── next.config.mjs          # Hardened Next.js security headers & config
@@ -137,10 +135,10 @@ Configured directly in `next.config.mjs`:
 ```javascript
 headers: [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
-  { key: 'X-XSS-Protection', value: '1; mode=block' },
-  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'X-XSS-Protection', value: '0' },
+  { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'origin-when-cross-origin' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Content-Security-Policy', value: "..." }
 ]
 ```

@@ -59,7 +59,7 @@ function HackerProjectCard({
         <div className="mt-4 flex items-center justify-between text-xs font-mono" aria-hidden="true">
           <div className="flex items-center gap-2">
             <span className="text-emerald-500 motion-safe:animate-pulse">&gt;</span>
-            <span className="text-gray-400 group-hover:text-emerald-300 transition-colors">Launch Target</span>
+            <span className="text-gray-400 group-hover:text-emerald-300 transition-colors">View project</span>
           </div>
           <span className="text-emerald-500 group-hover:translate-x-1 transition-transform inline-block">→</span>
         </div>
@@ -86,7 +86,7 @@ export function ProjectsSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-500/5 to-transparent"></div>
       </div>
 
-      <TerminalStrip label="[PROJECTS.EXE]" meta="scanning • security & AI architecture targets" />
+      <TerminalStrip label="[PROJECTS.EXE]" meta="selected systems • security & AI infrastructure" />
 
       <div className="container mx-auto max-w-7xl mt-6 space-y-8 relative z-10">
         <div className="text-center mb-8">
@@ -101,10 +101,10 @@ export function ProjectsSection() {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 bg-emerald-500 rounded-full motion-safe:animate-pulse" aria-hidden="true"></span>
             <h2 id="projects-heading" className="text-base sm:text-lg font-mono text-emerald-400 font-bold">
-              <span aria-hidden="true">$ ./</span>projects<span aria-hidden="true"> --featured-security</span>
+              <span aria-hidden="true">$ ./</span>projects<span aria-hidden="true"> --selected</span>
             </h2>
           </div>
-          <span className="text-xs font-mono text-emerald-400/90">[{securityProjectsData.length} ACTIVE TARGETS]</span>
+          <span className="text-xs font-mono text-emerald-400/90">[{securityProjectsData.length} SELECTED BUILDS]</span>
         </div>
 
         {/* Featured Security & AI Agent Grid */}
@@ -121,7 +121,7 @@ export function ProjectsSection() {
           <div className="flex items-center justify-between mb-4 border-b border-emerald-500/20 pb-2">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 bg-emerald-500/70 rounded-full"></span>
-              <h3 className="text-xs sm:text-sm font-mono text-emerald-400 font-semibold">Secondary repos and other builds</h3>
+              <h3 className="text-xs sm:text-sm font-mono text-emerald-400 font-semibold">Other public work</h3>
             </div>
             <span className="text-[10px] sm:text-xs font-mono text-emerald-400/80">hyperlinks active</span>
           </div>
@@ -151,7 +151,7 @@ export function ProjectsSection() {
 
         <div className="text-center mt-8">
           <p className="text-xs font-mono text-emerald-400/80">
-            [*] Total targets tracked: {securityProjectsData.length + collapsedProjectsData.length} | Status: ✓ ONLINE
+            [*] Selected builds: {securityProjectsData.length} | Other public work: {collapsedProjectsData.length} | Status: ✓ ONLINE
           </p>
         </div>
       </div>
