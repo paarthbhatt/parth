@@ -296,10 +296,15 @@ export function LandscapeAssembly() {
         )}
       </div>
 
-      {/* Quiet centered story line beneath the seamless art */}
-      <p className="relative z-10 text-center font-mono text-[11px] sm:text-xs text-gray-400/80 px-4 mt-2">
-        {LANDSCAPE_CAPTION}
-      </p>
+      {/* Quiet centered story line + minimal monochrome signature */}
+      <div className="relative z-10 text-center font-mono px-4 mt-2 space-y-1.5">
+        <p className="text-[11px] sm:text-xs text-gray-400/80">
+          {LANDSCAPE_CAPTION}
+        </p>
+        <p className="wd-rgb-hover inline-block text-[10px] tracking-[0.22em] text-cyan-400/55 hover:text-cyan-300 transition-colors cursor-default">
+          {"// 0xPB · BREAK · DEFEND · SHIP"}
+        </p>
+      </div>
     </section>
   )
 }

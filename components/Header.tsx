@@ -24,7 +24,7 @@ export function Header({
             <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] motion-safe:animate-pulse" />
             <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-cyan-500 shadow-[0_0_8px_#06b6d4] motion-safe:animate-pulse" />
             <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-blue-500 shadow-[0_0_8px_#3b82f6] motion-safe:animate-pulse" />
-            <div className="ml-1 sm:ml-2 md:ml-3 w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.5)] border border-emerald-500">
+            <div className="wd-rgb-hover ml-1 sm:ml-2 md:ml-3 w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.5)] border border-emerald-500 cursor-default">
               PB
             </div>
           </div>

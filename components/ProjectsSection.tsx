@@ -50,6 +50,7 @@ function BentoProjectCard({
               ? "border border-emerald-400/20"
               : "border border-emerald-500/20 hover:border-cyan-400/55"
           }`}
+          data-nh-node="ACCESS: PUBLIC · ACTIVE"
           style={{ animationDelay: `${index * 60}ms` }}
         >
           <div

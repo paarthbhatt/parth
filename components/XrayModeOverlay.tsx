@@ -76,7 +76,7 @@ export function XrayModeOverlay({
       <div className="flex items-center justify-between border-b border-cyan-500/25 px-3.5 py-2.5 bg-cyan-500/10">
         <div className="flex items-center gap-2 text-xs text-cyan-200 font-bold">
           <ShieldCheck className="w-4 h-4 text-cyan-400" aria-hidden="true" />
-          <span>[XRAY_MODE] · HEADERS</span>
+          <span>NETHACK // LIVE</span>
         </div>
         <button
           type="button"
@@ -90,7 +90,7 @@ export function XrayModeOverlay({
 
       <div className="p-3.5 space-y-2 max-h-[60vh] overflow-y-auto text-[11px]">
         <p className="text-gray-400 leading-snug mb-2">
-          Blueprint outlines enabled across page sections. Live <code className="text-cyan-300">HEAD</code> probe of HTTP hardening headers:
+          NetHack vector outlines active. Live <code className="text-cyan-300">HEAD</code> trace of HTTP security headers:
         </p>
 
         {(rows ?? WATCHED_HEADERS.map((name) => ({ name, status: "probing…" }))).map((r) => {

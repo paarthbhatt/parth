@@ -9,6 +9,7 @@ import { SectionRail } from "@/components/SectionRail"
 import { MagneticDock } from "@/components/MagneticDock"
 import { VelocityMarquee } from "@/components/VelocityMarquee"
 import { XrayModeOverlay } from "@/components/XrayModeOverlay"
+import { SecretKeywords } from "@/components/SecretKeywords"
 import { LandscapeAssembly } from "@/components/LandscapeAssembly"
 import { HeroSection } from "@/components/HeroSection"
 import { AboutSection } from "@/components/AboutSection"
@@ -211,6 +212,7 @@ export default function App() {
         <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
         <PitchModal isOpen={isPitchOpen} onClose={() => setIsPitchOpen(false)} />
         <XrayModeOverlay isOpen={xrayOn} onClose={() => setXrayOn(false)} />
+        <SecretKeywords onToggleXray={() => setXrayOn((open) => !open)} />
         {/* Luminous iris-warp transition shared between 3D flight and Hero (no black blink) */}
         <div
           aria-hidden="true"

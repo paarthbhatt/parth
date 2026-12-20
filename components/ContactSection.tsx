@@ -13,7 +13,7 @@ export function ContactSection() {
       ref={ref}
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden"
+      className="relative scroll-mt-24 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden transition-shadow duration-300 rounded-2xl"
     >
       <div className="container mx-auto max-w-4xl relative z-10 font-mono">
         <div className="scroll-reveal space-y-6">
