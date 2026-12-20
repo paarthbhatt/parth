@@ -1,9 +1,16 @@
 /**
  * Shared scroll-state for the 3D flight.
- * Written by the scroll driver in ScrollWorld.tsx, read by the camera rig
- * inside the R3F render loop — no re-renders, no prop plumbing.
+ * Written by the scroll driver in ScrollWorld.tsx, read by the camera rig,
+ * FOV warp, fog grading, and streak tunnel inside R3F — zero re-renders.
  */
-export const WORLD_PROGRESS = { p: 0 }
+export const WORLD_PROGRESS = {
+  p: 0,
+  /** Smoothed signed scroll velocity (progress units / sec) */
+  vel: 0,
+  /** Normalized pointer offset [-1, 1] for subtle parallax look-around */
+  mx: 0,
+  my: 0,
+}
 
 /**
  * Map scroll progress p ∈ [0,1] to camU ("anchor index space").

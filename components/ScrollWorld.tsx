@@ -30,9 +30,9 @@ const SCENES: WorldScene[] = [
   { id: "experience", name: "SUBROUTINE", sys: "OPS.HISTORY", status: "TIMELINE LOADED", label: "Experience" },
   { id: "projects", name: "ARSENAL", sys: "BUILD.DECK", status: "6 BUILDS SELECTED", label: "Projects" },
   { id: "writeups", name: "SIGNALS", sys: "INTEL.FEED", status: "3 REPORTS INDEXED", label: "Write-ups" },
-  { id: "skills", name: "STACK", sys: "CAP.MATRIX", status: "21 SKILLS MAPPED", label: "Skills" },
-  { id: "certifications", name: "VAULT", sys: "CRED.STORE", status: "7 CREDENTIALS VERIFIED", label: "Credentials" },
-  { id: "achievements", name: "TROPHY", sys: "WIN.LOG", status: "9 UNLOCKS", label: "Trophies" },
+  { id: "skills", name: "STACK", sys: "CAP.MATRIX", status: "CORE STACK MAPPED", label: "Skills" },
+  { id: "certifications", name: "VAULT", sys: "CRED.STORE", status: "7 PRIMARY CREDENTIALS", label: "Credentials" },
+  { id: "achievements", name: "WINS", sys: "WIN.LOG", status: "4 COMPETITION WINS", label: "Wins" },
   { id: "contact", name: "UPLINK", sys: "COMMS.OPEN", status: "CHANNEL READY", label: "Contact" },
 ]
 
@@ -96,7 +96,7 @@ function SceneGiant({ scene, index }: { scene: WorldScene; index: number }) {
 
 /* ── Scene panels (HTML layer floating over the 3D flight) ── */
 
-function BootScene({ onSkip }: { onSkip?: () => void }) {
+function BootScene({ onSkip }: { onSkip?: (targetId?: string) => void }) {
   return (
     <div className="sw-panel sw-boot">
       <SceneHud scene={SCENES[0]} />
@@ -108,7 +108,7 @@ function BootScene({ onSkip }: { onSkip?: () => void }) {
         Former DRDO (SAG) intern · AI security tooling · 4× Hackathon Winner · Top 6% TryHackMe
       </p>
       {onSkip && (
-        <button type="button" className="sw-cta sw-boot-skip" onClick={onSkip}>
+        <button type="button" className="sw-cta sw-boot-skip" onClick={() => onSkip()}>
           [VIEW_PORTFOLIO ↓]
         </button>
       )}
@@ -179,8 +179,8 @@ function ProjectsScene() {
           ["Agentyc / Agent Sentinel", "Agent Runtime Security"],
           ["Guardiant Security", "AppSec & Threat Intelligence"],
           ["Atreides Framework", "AI Agent Architecture"],
-          ["SecretVault", "Secrets & Key Management"],
-          ["WHOIS Lookup CLI", "Threat Intelligence"],
+          ["epimetheus-core", "AST + LLM Secret Scanner"],
+          ["Agent Incident Tracker", "Public Incident Registry"],
         ].map(([title, tag]) => (
           <div key={title} className="sw-chip">
             <span className="sw-chip-key">{title}</span>
@@ -252,7 +252,7 @@ function SkillsScene() {
         <p className="sw-card-eyebrow">CAP.MATRIX · CORE</p>
         <h2 className="sw-card-title">Offense informs defense.</h2>
         <p className="sw-card-body">
-          Eight load-bearing skills from a 21-skill stack — offensive testing, defensive operations
+          Eight core security capabilities across offensive testing, defensive operations,
           and AI-safety engineering in one loop.
         </p>
       </div>
@@ -276,24 +276,23 @@ function CertificationsScene() {
       <SceneHud scene={SCENES[5]} />
       <SceneGiant scene={SCENES[5]} index={5} />
       <div className="sw-card">
-        <p className="sw-card-eyebrow">CRED.STORE · VERIFIED</p>
-        <h2 className="sw-card-title">Certified against the AI threat surface.</h2>
+        <p className="sw-card-eyebrow">CRED.STORE · CREDENTIALS</p>
+        <h2 className="sw-card-title">Security &amp; AI credentials.</h2>
         <p className="sw-card-body">
-          CAISO · CAIT · CATP — the CISO Network AI-security ladder, plus arcX threat-intel and
-          GitHub Foundations.
+          CISA ICS coursework, Cisco Junior Analyst, arcX Threat Intel, GitHub Foundations, and the
+          CISO Network tabletop AI-security assessments.
         </p>
       </div>
       <div className="sw-tagwrap">
         {[
-          "CAISO — Certified AI Security Officer",
-          "CAIT — Certified AI Threat Hunter",
-          "CATP — Certified AI Trust Practitioner",
+          "CISA ICS Security (×3)",
+          "Cisco Junior Analyst",
           "arcX Threat Intel Analyst",
           "GitHub Foundations",
-          "Cisco Junior Analyst",
+          "CAISO · CAIT · CATP",
         ].map((c) => (
           <span key={c} className="sw-tag">
-            ✓ {c}
+            {c}
           </span>
         ))}
       </div>
@@ -305,26 +304,22 @@ function CertificationsScene() {
 }
 
 function AchievementsScene() {
-  const trophies = achievementsData.filter((a) => !("badge" in a))
-  const certs = achievementsData.filter((a) => "badge" in a)
   return (
     <div className="sw-panel">
       <SceneHud scene={SCENES[6]} />
       <SceneGiant scene={SCENES[6]} index={6} />
       <div className="sw-card">
-        <p className="sw-card-eyebrow">WIN.LOG · UNLOCKED</p>
-        <h2 className="sw-card-title">
-          {trophies.length} trophies. {certs.length} certifications.
-        </h2>
+        <p className="sw-card-eyebrow">WIN.LOG · COMPETITIONS</p>
+        <h2 className="sw-card-title">{achievementsData.length} competition wins.</h2>
         <p className="sw-card-body">
-          GDG Cloud HackFest 2.0 — 2nd place, $850. CodeNest winner. siNUsoid design + vibe-code
-          wins. Certified AI security officer on top.
+          GDG Cloud HackFest 2.0 (Feb 2026) — 2nd place, $850. CodeNest winner. siNUsoid V8 &amp; V9
+          wins.
         </p>
       </div>
       <div className="sw-row">
-        {trophies.slice(0, 3).map((t) => (
+        {achievementsData.slice(0, 3).map((t) => (
           <div key={t.title} className="sw-chip">
-            <span className="sw-chip-key">🏆 {t.title.replace(/^[^\w]+/, "")}</span>
+            <span className="sw-chip-key">{t.title}</span>
             <span className="sw-chip-val">{t.issuer}</span>
           </div>
         ))}
@@ -336,35 +331,96 @@ function AchievementsScene() {
   )
 }
 
-function ContactScene() {
+function ContactScene({
+  onSkip,
+  onJump,
+}: {
+  onSkip?: (targetId?: string) => void
+  onJump?: (idx: number) => void
+}) {
+  // Exact 3D anchor XZ layout projected into an interactive topology map
+  const mapNodes = [
+    { idx: 0, label: "ORIGIN", x: 118, y: 204, color: "#10b981" },
+    { idx: 1, label: "EXPERIENCE", x: 208, y: 178, color: "#06b6d4" },
+    { idx: 2, label: "PROJECTS", x: 46, y: 152, color: "#3b82f6" },
+    { idx: 3, label: "WRITE-UPS", x: 212, y: 126, color: "#22d3ee" },
+    { idx: 4, label: "SKILLS", x: 54, y: 100, color: "#10b981" },
+    { idx: 5, label: "CERTS", x: 212, y: 74, color: "#06b6d4" },
+    { idx: 6, label: "WINS", x: 50, y: 48, color: "#eab308" },
+    { idx: 7, label: "UPLINK", x: 132, y: 20, color: "#10b981" },
+  ]
+  const pathD = mapNodes.map((n, i) => `${i === 0 ? "M" : "L"} ${n.x} ${n.y}`).join(" ")
+
   return (
-    <div className="sw-panel">
-      <SceneHud scene={SCENES[7]} />
-      <SceneGiant scene={SCENES[7]} index={7} />
-      <div className="sw-card sw-card-final">
-        <p className="sw-card-eyebrow">COMMS.OPEN · UPLINK</p>
-        <h2 className="sw-card-title">Channel open.</h2>
-        <p className="sw-card-body">
-          New Delhi · open to security engineering and AI systems roles. Read my work, hire me, or grab the résumé —
-          the full terminal is one scroll away.
-        </p>
-        <div className="sw-cta-row">
-          <a className="sw-cta" href="#contact">
-            [OPEN_UPLINK]
-          </a>
-          <a className="sw-cta sw-cta-ghost" href="/Parth_Resume.pdf" target="_blank" rel="noopener noreferrer">
-            [RÉSUMÉ]
-          </a>
+    <div className="sw-panel sw-panel-uplink">
+      <div className="sw-uplink-grid">
+        <div>
+          <SceneHud scene={SCENES[7]} />
+          <div className="sw-card sw-card-final mt-3">
+            <p className="sw-card-eyebrow">COMMS.OPEN · UPLINK</p>
+            <h2 className="sw-card-title">Channel open.</h2>
+            <p className="sw-card-body">
+              New Delhi · open to security engineering and AI systems roles. Click any node on the
+              flight map to fly back, or exit into the full dossier.
+            </p>
+            <div className="sw-cta-row">
+              <button type="button" className="sw-cta" onClick={() => onSkip?.("contact")}>
+                [OPEN_UPLINK]
+              </button>
+              <button type="button" className="sw-cta sw-cta-ghost" onClick={() => onSkip?.()}>
+                [ENTER_HERO ↓]
+              </button>
+              <a className="sw-cta sw-cta-ghost" href="/Parth_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                [RÉSUMÉ]
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive 8-station topology map mirroring actual 3D anchor coordinates */}
+        <div className="sw-map-card" role="region" aria-label="Flight topology map">
+          <div className="sw-map-head">
+            <span>FLIGHT.MAP</span>
+            <span className="text-cyan-300/80">8/8 ONLINE</span>
+          </div>
+          <svg viewBox="0 0 268 222" className="w-full max-h-[260px] h-auto" role="img" aria-label="Visited 3D stations map">
+            <path d={pathD} fill="none" stroke="rgba(6,182,212,0.42)" strokeWidth="1.5" strokeDasharray="4 4" />
+            {mapNodes.map((n) => (
+              <g
+                key={n.label}
+                className="sw-map-node"
+                role="button"
+                tabIndex={0}
+                aria-label={`Jump to ${n.label}`}
+                onClick={() => onJump?.(n.idx)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault()
+                    onJump?.(n.idx)
+                  }
+                }}
+              >
+                <circle cx={n.x} cy={n.y} r="9" fill={`${n.color}22`} stroke={n.color} strokeWidth="1" />
+                <circle cx={n.x} cy={n.y} r="3.5" fill={n.color} />
+                <text
+                  x={n.x < 126 ? n.x + 14 : n.x - 14}
+                  y={n.y + 3}
+                  textAnchor={n.x < 126 ? "start" : "end"}
+                  className="sw-map-label"
+                >
+                  {String(n.idx + 1).padStart(2, "0")} {n.label}
+                </text>
+              </g>
+            ))}
+          </svg>
         </div>
       </div>
-      <p className="sw-link-hint">
-        <span aria-hidden="true">↓</span> enter the terminal for the full dossier
-      </p>
+      <SceneGiant scene={SCENES[7]} index={7} />
     </div>
   )
 }
 
-const PANELS: Array<(props: { onSkip?: () => void }) => ReactNode> = [
+const PANELS: Array<(props: { onSkip?: (targetId?: string) => void; onJump?: (idx: number) => void }) => ReactNode> = [
   BootScene,
   ExperienceScene,
   ProjectsScene,
@@ -390,15 +446,35 @@ type LenisLike = {
   scrollTo: (target: number | HTMLElement, opts?: { offset?: number; duration?: number }) => void
 }
 
-export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: () => void }) {
+export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: (targetId?: string) => void }) {
   const wrapRef = useRef<HTMLDivElement | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
   const progressFillRef = useRef<HTMLDivElement | null>(null)
+  const railFillRef = useRef<HTMLDivElement | null>(null)
   const lenisRef = useRef<LenisLike | null>(null)
   const [active, setActive] = useState(0)
   const [offstage, setOffstage] = useState(false)
   const offstageRef = useRef(false)
-  const snapLockUntil = useRef(0)
   const scenesLen = SCENES.length
+
+  const jumpToScene = useCallback(
+    (idx: number) => {
+      const wrap = wrapRef.current
+      if (!wrap) return
+      const clamped = Math.max(0, Math.min(scenesLen - 1, idx))
+      const segs = wrap.querySelectorAll<HTMLElement>(".sw-seg")
+      const seg = segs[clamped]
+      const target = seg
+        ? wrap.offsetTop + seg.offsetTop + Math.max(0, (seg.offsetHeight - window.innerHeight) * 0.45)
+        : wrap.offsetTop + (clamped / scenesLen) * Math.max(0, wrap.getBoundingClientRect().height - window.innerHeight)
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { duration: 1.05 })
+      } else {
+        window.scrollTo({ top: target, behavior: "smooth" })
+      }
+    },
+    [scenesLen]
+  )
 
   /* Skip / revisit: sessionStorage flag — SKIP lands at the terminal now
      and on every later visit this session. */
@@ -408,32 +484,48 @@ export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: () => void }
   useEffect(() => {
     setStaticMode(isStaticMode())
     setUse3D(!isStaticMode() && webglAvailable())
-    try {
-      if (sessionStorage.getItem("sw_seen") === "1") setSkipWorld(true)
-    } catch {
-      /* storage unavailable — play the world */
-    }
   }, [])
 
-  const enterTerminal = useCallback(() => {
-    try {
-      sessionStorage.setItem("sw_seen", "1")
-    } catch {
-      /* ignore */
-    }
-    setSkipWorld(true)
-    onEnterTerminal()
-  }, [onEnterTerminal])
+  const enterTerminal = useCallback(
+    (targetId?: string) => {
+      try {
+        sessionStorage.setItem("sw_seen", "1")
+      } catch {
+        /* ignore */
+      }
+      onEnterTerminal(targetId)
+    },
+    [onEnterTerminal]
+  )
 
-  /* ESC skips the flight, as promised by the HUD chip. */
+  /* Keyboard flight shortcuts: ESC exits, ↑/↓ or j/k hop stations, 1-8 fly direct. */
   useEffect(() => {
     if (skipWorld || staticMode) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") enterTerminal()
+      const tag = (e.target as HTMLElement | null)?.tagName
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
+      if (e.key === "Escape") {
+        enterTerminal()
+        return
+      }
+      if (e.key === "ArrowDown" || e.key.toLowerCase() === "j") {
+        e.preventDefault()
+        jumpToScene(active + 1)
+        return
+      }
+      if (e.key === "ArrowUp" || e.key.toLowerCase() === "k") {
+        e.preventDefault()
+        jumpToScene(active - 1)
+        return
+      }
+      if (/^[1-8]$/.test(e.key)) {
+        e.preventDefault()
+        jumpToScene(parseInt(e.key, 10) - 1)
+      }
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [skipWorld, staticMode, enterTerminal])
+  }, [skipWorld, staticMode, enterTerminal, jumpToScene, active])
 
   /* Once the world scrolls out of view (terminal territory), pause the
      flight loop and drop the fixed HUD layers. */
@@ -483,9 +575,9 @@ export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: () => void }
       .then(({ default: Lenis }) => {
         if (cancelled) return
         const lenis: LenisLike = new Lenis({
-          duration: 1.15,
+          duration: 0.78,
           easing: (t: number) => 1 - Math.pow(1 - t, 3),
-          wheelMultiplier: 0.95,
+          wheelMultiplier: 1.15,
           touchMultiplier: 1.4,
         })
         lenisRef.current = lenis
@@ -509,86 +601,95 @@ export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: () => void }
     }
   }, [skipWorld, staticMode])
 
-  /* Scroll driver: one rAF writes the shared 3D progress, the active scene
-     and a light wheel-snap that settles on the nearest scene. */
+  /* Scroll + velocity + parallax driver: pure inertial scrub with zero fighting wheel-snap. */
   useEffect(() => {
     if (skipWorld) return
     const wrap = wrapRef.current
     if (!wrap) return
 
     WORLD_PROGRESS.p = 0
+    WORLD_PROGRESS.vel = 0
+    WORLD_PROGRESS.mx = 0
+    WORLD_PROGRESS.my = 0
 
     const n = scenesLen
+    let prevP = 0
+    let prevTime = performance.now()
+    let decayRaf = 0
+    let scrollRaf = 0
 
-    let raf = 0
+    const wakeDecay = () => {
+      if (decayRaf) return
+      const step = () => {
+        WORLD_PROGRESS.vel *= 0.85
+        if (Math.abs(WORLD_PROGRESS.vel) < 0.001) {
+          WORLD_PROGRESS.vel = 0
+          decayRaf = 0
+          return
+        }
+        decayRaf = requestAnimationFrame(step)
+      }
+      decayRaf = requestAnimationFrame(step)
+    }
+
     const update = () => {
-      raf = 0
+      scrollRaf = 0
       if (offstageRef.current) return
       const rect = wrap.getBoundingClientRect()
       const total = rect.height - window.innerHeight
       const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0
+      const now = performance.now()
+      const dt = Math.max(0.008, (now - prevTime) / 1000)
+      const instantVel = (p - prevP) / dt
+      // Smooth signed velocity for dynamic FOV warp & streak tunnel
+      WORLD_PROGRESS.vel = WORLD_PROGRESS.vel * 0.45 + instantVel * 0.55
+      prevP = p
+      prevTime = now
+      wakeDecay()
 
       WORLD_PROGRESS.p = p
-      /* Progress bar is written straight to the DOM — no per-frame React
-         re-render. React state only changes when the active scene flips. */
-      if (progressFillRef.current) {
-        progressFillRef.current.style.width = `${p * 100}%`
+      const pct = `${p * 100}%`
+      if (progressFillRef.current) progressFillRef.current.style.width = pct
+      if (railFillRef.current) railFillRef.current.style.width = pct
+
+      const segH = rect.height / Math.max(1, n)
+      const scrolled = Math.max(0, -rect.top)
+      // Continuous scroll-out crossfade as user scrolls past the final UPLINK station into Hero
+      if (stageRef.current) {
+        const exitStart = Math.max(0, rect.height - window.innerHeight * 0.92)
+        const fadeOut =
+          scrolled > exitStart
+            ? Math.max(0, 1 - (scrolled - exitStart) / Math.max(1, window.innerHeight * 0.65))
+            : 1
+        stageRef.current.style.opacity = fadeOut.toFixed(3)
       }
-      const a = Math.min(n - 1, Math.floor(p * n))
+      // Switch active panel once its sticky segment is entering top viewport
+      const a = Math.min(n - 1, Math.max(0, Math.floor((scrolled + window.innerHeight * 0.25) / Math.max(1, segH))))
       setActive(a)
     }
+
+    const onPointerMove = (e: PointerEvent) => {
+      WORLD_PROGRESS.mx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1
+      WORLD_PROGRESS.my = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1
+    }
+
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(update)
     }
     update()
 
-    /* Wheel-snap: while a wheel gesture is settling (no new wheel events for
-       ~140 ms), glide to the nearest scene center so the panel and its
-       diorama always end up perfectly framed. Keyboard, scrollbar and touch
-       scrolling stay free. */
-    let snapTimer: ReturnType<typeof setTimeout> | null = null
-    let snapping = false
-    const snapTo = (target: number) => {
-      if (Math.abs(target - window.scrollY) < 4) return
-      snapping = true
-      /* Route the glide through Lenis when it's driving the page — a native
-         smooth scrollTo would fight Lenis' rAF loop and stutter. */
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, { duration: 0.9 })
-      } else {
-        window.scrollTo({ top: target, behavior: "smooth" })
-      }
-      snapLockUntil.current = Date.now() + 800
-      window.setTimeout(() => {
-        snapping = false
-      }, 800)
-    }
-    const onWheel = () => {
-      if (Date.now() < snapLockUntil.current || snapping) return
-      if (snapTimer) clearTimeout(snapTimer)
-      snapTimer = setTimeout(() => {
-        snapTimer = null
-        if (offstageRef.current) return
-        const rect = wrap.getBoundingClientRect()
-        const total = rect.height - window.innerHeight
-        if (total <= 0) return
-        const p = Math.min(1, Math.max(0, -rect.top / total))
-        /* Land at the center of the scene window that holds the scroll:
-           scene i's panel is pinned for p·n ∈ [i, i+1), so its sweet spot
-           is i + 0.5 — dead-center of the sticky window. */
-        const center = Math.floor(p * n) + 0.5
-        snapTo((center / n) * total)
-      }, 140)
-    }
-    window.addEventListener("wheel", onWheel, { passive: true })
     window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", onScroll)
+    window.addEventListener("pointermove", onPointerMove, { passive: true })
     return () => {
-      window.removeEventListener("wheel", onWheel)
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
-      if (snapTimer) clearTimeout(snapTimer)
-      if (raf) cancelAnimationFrame(raf)
+      window.removeEventListener("pointermove", onPointerMove)
+      if (decayRaf) cancelAnimationFrame(decayRaf)
+      if (scrollRaf) cancelAnimationFrame(scrollRaf)
+      WORLD_PROGRESS.vel = 0
+      WORLD_PROGRESS.mx = 0
+      WORLD_PROGRESS.my = 0
     }
   }, [skipWorld, scenesLen])
 
@@ -643,7 +744,7 @@ export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: () => void }
       id="scroll-world"
     >
       {/* Fixed 3D flight behind everything (CSS sky when WebGL is unavailable) */}
-      <div className={`sw-stage ${offstage ? "sw-stage-paused" : ""}`} aria-hidden="true">
+      <div ref={stageRef} className={`sw-stage ${offstage ? "sw-stage-paused" : ""}`} aria-hidden="true">
         {use3D ? (
           <Scene3DBoundary fallback={<div className="sw-sky-fallback" />}>
             <ScrollWorldScene skip={false} paused={offstage} />
@@ -656,14 +757,8 @@ export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: () => void }
         <div className="sw-stage-scanlines" />
       </div>
 
-      {/* Fixed HUD chrome */}
+      {/* Minimal flight chrome — sleek laser progress bar flush beneath header */}
       <div className="sw-chrome">
-        <div className="sw-chrome-top">
-          <span className="sw-chrome-brand" aria-hidden="true">PB://WORLD.SCAN</span>
-          <button type="button" className="sw-skip" onClick={enterTerminal}>
-            SKIP_FLIGHT [ESC]
-          </button>
-        </div>
         <div className="sw-progress" aria-hidden="true">
           <div ref={progressFillRef} className="sw-progress-fill" style={{ width: "0%" }} />
         </div>
@@ -684,12 +779,39 @@ export function ScrollWorld({ onEnterTerminal }: { onEnterTerminal: () => void }
               style={{ zIndex: index === active ? 2 : 1 }}
             >
               <div className="sw-seg-inner">
-                <Panel onSkip={index === 0 ? enterTerminal : undefined} />
+                <Panel
+                  onSkip={index === 0 || index === SCENES.length - 1 ? enterTerminal : undefined}
+                  onJump={index === SCENES.length - 1 ? jumpToScene : undefined}
+                />
               </div>
             </div>
           )
         })}
       </div>
+
+      {/* Interactive bottom-center waypoint flight rail */}
+      <nav className="sw-waypoint-rail" aria-label="3D flight stations">
+        <div className="sw-waypoint-track" aria-hidden="true">
+          <div ref={railFillRef} className="sw-waypoint-fill" style={{ width: "0%" }} />
+        </div>
+        {SCENES.map((scene, idx) => {
+          const isCurrent = idx === active
+          const isVisited = idx < active
+          return (
+            <button
+              key={scene.id}
+              type="button"
+              onClick={() => jumpToScene(idx)}
+              aria-current={isCurrent ? "step" : undefined}
+              aria-label={`Jump to ${scene.label}`}
+              className={`sw-waypoint-btn ${isCurrent ? "is-active" : isVisited ? "is-visited" : ""}`}
+            >
+              <span className="sw-waypoint-dot" aria-hidden="true" />
+              <span className="sw-waypoint-tip">{scene.name}</span>
+            </button>
+          )
+        })}
+      </nav>
 
       {/* Floating position readout */}
       <div className="sw-float" aria-hidden="true">

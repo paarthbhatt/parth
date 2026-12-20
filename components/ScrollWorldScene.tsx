@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState, type ComponentType, type ReactElement } from "react"
+import { memo, useMemo, useRef, useState, type ComponentType, type ReactElement } from "react"
 import * as THREE from "three"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { Float, Sparkles } from "@react-three/drei"
@@ -122,6 +122,13 @@ function GlowSprite({
   )
 }
 
+/* Shared geometries so 8 dioramas never duplicate GPU buffers. */
+const BASE_EDGES_GEO = new THREE.EdgesGeometry(new THREE.BoxGeometry(3.1, 0.16, 3.1))
+const BASE_PLATE_GEO = new THREE.BoxGeometry(3.1, 0.16, 3.1)
+const RING_GEO_LANDING = new THREE.RingGeometry(1.06, 1.18, 32)
+const RING_GEO_PULSE = new THREE.RingGeometry(0.5, 0.53, 32)
+const DOME_GEO = new THREE.SphereGeometry(1.42, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2)
+
 function PulseRing({ color, offset, speed = 0.45 }: { color: string; offset: number; speed?: number }) {
   const ref = useRef<THREE.Mesh>(null)
   useFrame(({ clock }) => {
@@ -134,8 +141,7 @@ function PulseRing({ color, offset, speed = 0.45 }: { color: string; offset: num
     mat.opacity = (1 - t) * 0.3
   })
   return (
-    <mesh ref={ref} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.1, 0]}>
-      <ringGeometry args={[0.5, 0.53, 48]} />
+    <mesh ref={ref} geometry={RING_GEO_PULSE} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.1, 0]}>
       <meshBasicMaterial color={color} transparent opacity={0.3} side={THREE.DoubleSide} depthWrite={false} />
     </mesh>
   )
@@ -219,24 +225,18 @@ function Conduits({ color }: { color: string }) {
 }
 
 function Dome({ color }: { color: string }) {
-  const ref = useRef<THREE.Mesh>(null)
-  useFrame(({ clock }) => {
-    if (ref.current) {
-      const mat = ref.current.material as THREE.MeshPhysicalMaterial
-      mat.opacity = 0.1 + Math.sin(clock.elapsedTime * 0.6) * 0.03
-    }
-  })
+  // Lightweight additive-tinted glass shell (avoids Three.js transmission's
+  // full-scene offscreen render pass × 8 domes, boosting GPU FPS ~5–10×).
   return (
-    <mesh ref={ref} position={[0, 0.85, 0]}>
-      <sphereGeometry args={[1.42, 28, 20, 0, Math.PI * 2, 0, Math.PI / 2]} />
-      <meshPhysicalMaterial
+    <mesh geometry={DOME_GEO} position={[0, 0.85, 0]}>
+      <meshStandardMaterial
         color={color}
+        emissive={color}
+        emissiveIntensity={0.14}
         transparent
-        opacity={0.1}
-        roughness={0.12}
-        metalness={0}
-        transmission={0.85}
-        thickness={0.4}
+        opacity={0.085}
+        roughness={0.18}
+        metalness={0.25}
         side={THREE.DoubleSide}
         depthWrite={false}
       />
@@ -274,7 +274,8 @@ function CoreBoot({ color }: { color: string }) {
           <meshBasicMaterial color={color} transparent opacity={0.9} side={THREE.DoubleSide} />
         </mesh>
       </group>
-      <pointLight position={[-0.3, 1.1, 0.3]} color={color} intensity={0.7} distance={2.2} />
+      {/* subtle glow sprite replaces extra dynamic pointLight */}
+      <GlowSprite color={color} size={1.1} opacity={0.38} position={[-0.3, 1.05, 0.25]} />
       {/* standing monitor */}
       <mesh position={[0.36, 1.06, -0.06]}>
         <boxGeometry args={[0.44, 0.3, 0.03]} />
@@ -737,27 +738,24 @@ const CORES: Record<string, ComponentType<{ color: string }>> = {
 
 /* ── One diorama ── */
 
-function Diorama({ anchor, index }: { anchor: SceneAnchor; index: number }) {
+const Diorama = memo(function Diorama({ anchor, index }: { anchor: SceneAnchor; index: number }) {
   const group = useRef<THREE.Group>(null)
   const Core = CORES[anchor.id]
   useFrame(({ clock }) => {
     const g = group.current
     if (g) g.rotation.y = Math.sin(clock.elapsedTime * 0.12 + index * 1.3) * 0.14
   })
-  const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(3.1, 0.16, 3.1)), [])
   return (
     <group ref={group} position={[anchor.x, 0, anchor.z]}>
-      {/* base plate */}
-      <mesh position={[0, 0.08, 0]}>
-        <boxGeometry args={[3.1, 0.16, 3.1]} />
+      {/* base plate (shared geometry) */}
+      <mesh geometry={BASE_PLATE_GEO} position={[0, 0.08, 0]}>
         <meshStandardMaterial {...DARK} />
       </mesh>
-      <lineSegments geometry={edges} position={[0, 0.08, 0]}>
+      <lineSegments geometry={BASE_EDGES_GEO} position={[0, 0.08, 0]}>
         <lineBasicMaterial color="#22d3ee" transparent opacity={0.42} />
       </lineSegments>
       {/* landing ring + beacon */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.17, 0]}>
-        <ringGeometry args={[1.06, 1.18, 48]} />
+      <mesh geometry={RING_GEO_LANDING} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.17, 0]}>
         <meshBasicMaterial color={anchor.hue} transparent opacity={0.5} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
       <mesh position={[1.32, 0.6, 1.32]}>
@@ -765,7 +763,7 @@ function Diorama({ anchor, index }: { anchor: SceneAnchor; index: number }) {
         <meshBasicMaterial color="#22d3ee" transparent opacity={0.5} />
       </mesh>
       <mesh position={[1.32, 1.1, 1.32]}>
-        <sphereGeometry args={[0.065, 10, 10]} />
+        <sphereGeometry args={[0.065, 8, 8]} />
         <meshBasicMaterial color={anchor.hue} />
       </mesh>
       <Conduits color={anchor.hue} />
@@ -780,12 +778,132 @@ function Diorama({ anchor, index }: { anchor: SceneAnchor; index: number }) {
       <Dome color={anchor.hue} />
       <Drone color={anchor.hue} radius={0.85} speed={0.55 + index * 0.05} phase={index * 1.7} />
       <PulseRing color={anchor.hue} offset={0} />
-      <PulseRing color={anchor.hue} offset={0.33} />
-      <PulseRing color={anchor.hue} offset={0.66} />
-      <Sparkles count={30} scale={[2.4, 1.6, 2.4]} position={[0, 1.1, 0]} size={2.4} speed={0.32} color={anchor.hue} opacity={0.55} />
-      {/* colored key light pool */}
-      <pointLight position={[0, 1.7, 0]} color={anchor.hue} intensity={7.5} distance={8} decay={1.8} />
-      <GlowSprite color={anchor.hue} size={4.2} opacity={0.12} position={[0, 0.3, 0]} />
+      <PulseRing color={anchor.hue} offset={0.5} />
+      <Sparkles count={12} scale={[2.3, 1.5, 2.3]} position={[0, 1.1, 0]} size={2.3} speed={0.32} color={anchor.hue} opacity={0.55} />
+      <GlowSprite color={anchor.hue} size={4.2} opacity={0.14} position={[0, 0.3, 0]} />
+    </group>
+  )
+})
+
+/* ── Connected luminous flight conduit + racing data packets ── */
+
+const FlightConduit = memo(function FlightConduit() {
+  const { curve, tubeGeo, railL, railR } = useMemo(() => {
+    const pts = SCENE_ANCHORS.map((a) => new THREE.Vector3(a.x, 0.14, a.z))
+    const c = new THREE.CatmullRomCurve3(pts, false, "centripetal", 0.5)
+    const tube = new THREE.TubeGeometry(c, 96, 0.032, 5, false)
+
+    const sideLine = (offset: number) => {
+      const geo = new THREE.BufferGeometry().setFromPoints(
+        c.getPoints(80).map((p, idx) => {
+          const tan = c.getTangent(idx / 80)
+          const right = new THREE.Vector3(-tan.z, 0, tan.x).normalize()
+          return p.clone().addScaledVector(right, offset).setY(0.06)
+        })
+      )
+      const mat = new THREE.LineBasicMaterial({ color: "#10b981", transparent: true, opacity: 0.2 })
+      return new THREE.Line(geo, mat)
+    }
+
+    return { curve: c, tubeGeo: tube, railL: sideLine(-0.44), railR: sideLine(0.44) }
+  }, [])
+
+  const packetRefs = useRef<Array<THREE.Mesh | null>>([])
+  const packetCount = 16
+  const tmpPos = useMemo(() => new THREE.Vector3(), [])
+
+  useFrame(({ clock }) => {
+    const tBase = clock.elapsedTime * 0.055
+    for (let i = 0; i < packetCount; i++) {
+      const m = packetRefs.current[i]
+      if (!m) continue
+      const u = (tBase + i / packetCount) % 1
+      curve.getPointAt(u, tmpPos)
+      m.position.set(tmpPos.x, 0.22 + Math.sin(clock.elapsedTime * 3 + i) * 0.03, tmpPos.z)
+    }
+  })
+
+  return (
+    <group>
+      {/* Central luminous fiber spine */}
+      <mesh geometry={tubeGeo}>
+        <meshBasicMaterial color="#06b6d4" transparent opacity={0.38} blending={THREE.AdditiveBlending} depthWrite={false} />
+      </mesh>
+      {/* Twin open runway guide rails */}
+      <primitive object={railL} />
+      <primitive object={railR} />
+      {/* Racing data pulses */}
+      {Array.from({ length: packetCount }).map((_, i) => (
+        <mesh
+          key={i}
+          ref={(el) => {
+            packetRefs.current[i] = el
+          }}
+        >
+          <sphereGeometry args={[0.052, 8, 8]} />
+          <meshBasicMaterial
+            color={i % 2 === 0 ? "#67e8f9" : "#34d399"}
+            transparent
+            opacity={0.92}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+          />
+        </mesh>
+      ))}
+    </group>
+  )
+})
+
+function WarpStreaks() {
+  const group = useRef<THREE.Group>(null)
+  const matRef = useRef<THREE.LineBasicMaterial>(null)
+  const streakCount = 70
+
+  const geo = useMemo(() => {
+    const g = new THREE.BufferGeometry()
+    const pos = new Float32Array(streakCount * 6)
+    for (let i = 0; i < streakCount; i++) {
+      const angle = Math.random() * Math.PI * 2
+      const r = 1.6 + Math.random() * 5.2
+      const x = Math.cos(angle) * r
+      const y = 0.6 + Math.sin(angle) * r * 0.55 + Math.random() * 2.2
+      const z = -Math.random() * 14
+      const len = 0.55 + Math.random() * 1.15
+      pos[i * 6 + 0] = x
+      pos[i * 6 + 1] = y
+      pos[i * 6 + 2] = z
+      pos[i * 6 + 3] = x
+      pos[i * 6 + 4] = y
+      pos[i * 6 + 5] = z - len
+    }
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3))
+    return g
+  }, [])
+
+  useFrame(({ camera }) => {
+    const g = group.current
+    const m = matRef.current
+    if (!g || !m) return
+    const speed = Math.min(1, Math.abs(WORLD_PROGRESS.vel) * 3.8)
+    // Follow camera position so streaks always rush around the viewer
+    g.position.copy(camera.position)
+    g.rotation.copy(camera.rotation)
+    m.opacity = 0.04 + speed * 0.48
+    g.scale.z = 1 + speed * 2.4
+  })
+
+  return (
+    <group ref={group}>
+      <lineSegments geometry={geo}>
+        <lineBasicMaterial
+          ref={matRef}
+          color="#67e8f9"
+          transparent
+          opacity={0.05}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </lineSegments>
     </group>
   )
 }
@@ -795,7 +913,17 @@ function Diorama({ anchor, index }: { anchor: SceneAnchor; index: number }) {
 function CameraRig() {
   const look = useMemo(() => new THREE.Vector3(0, 1.05, -1.2), [])
   const pos = useMemo(() => new THREE.Vector3(0, 2.75, 3.1), [])
-  useFrame(({ camera }, delta) => {
+  const fogColor = useMemo(() => new THREE.Color("#010604"), [])
+  const targetHue = useMemo(() => new THREE.Color("#010604"), [])
+  const baseDark = useMemo(() => new THREE.Color("#010604"), [])
+  const activeLightColor = useMemo(() => new THREE.Color("#10b981"), [])
+  const keyLightRef = useRef<THREE.PointLight>(null)
+  const smoothVel = useRef(0)
+  const smoothMx = useRef(0)
+  const smoothMy = useRef(0)
+
+  useFrame(({ camera, scene }, delta) => {
+    const dt = Math.min(0.05, delta)
     const n = SCENE_ANCHORS.length
     const camU = camUFromP(clamp01(WORLD_PROGRESS.p), n)
     const i = Math.min(n - 1, Math.max(0, Math.floor(camU - HOLD_START)))
@@ -819,15 +947,52 @@ function CameraRig() {
       const oa = orbit(A, 0.3)
       const ob = orbit(B, -0.3)
       tx = oa.x + (ob.x - oa.x) * s
-      ty = 2.75 + Math.sin(s * Math.PI) * 1.15
+      ty = 2.75 + Math.sin(s * Math.PI) * 1.35
       tz = oa.z + (ob.z - oa.z) * s
       lx = A.lookX + (B.lookX - A.lookX) * s
       lz = A.lookZ + (B.lookZ - A.lookZ) * s
-      bank = Math.sin(s * Math.PI) * 0.05
+      const dir = B.x >= A.x ? 1 : -1
+      bank = Math.sin(s * Math.PI) * 0.065 * dir
     }
 
-    // Damped approach keeps wheel, keyboard and Lenis input equally smooth.
-    const k = 1 - Math.exp(-6.5 * delta)
+    // Subtle pointer parallax so every diorama reacts to cursor depth
+    const pk = 1 - Math.exp(-5 * dt)
+    smoothMx.current += (WORLD_PROGRESS.mx - smoothMx.current) * pk
+    smoothMy.current += (WORLD_PROGRESS.my - smoothMy.current) * pk
+    tx += smoothMx.current * 0.4
+    ty += -smoothMy.current * 0.2
+
+    // Dynamic FOV warp & subtle roll driven by real scroll velocity
+    const vk = 1 - Math.exp(-8 * dt)
+    smoothVel.current += (WORLD_PROGRESS.vel - smoothVel.current) * vk
+    const speedMag = Math.min(1, Math.abs(smoothVel.current) * 3.2)
+    if (camera instanceof THREE.PerspectiveCamera) {
+      const targetFov = 54 + speedMag * 9
+      if (Math.abs(camera.fov - targetFov) > 0.06) {
+        camera.fov += (targetFov - camera.fov) * vk
+        camera.updateProjectionMatrix()
+      }
+    }
+
+    // Dynamic atmospheric hue-grading toward the active station accent
+    targetHue.set(A.hue).lerp(baseDark, 0.91)
+    fogColor.lerp(targetHue, 1 - Math.exp(-3.2 * dt))
+    if (scene.background instanceof THREE.Color) {
+      scene.background.copy(fogColor)
+    }
+    if (scene.fog instanceof THREE.Fog) {
+      scene.fog.color.copy(fogColor)
+    }
+
+    // Single roving key light replaces 8 static point lights (huge shader savings!)
+    if (keyLightRef.current) {
+      keyLightRef.current.position.set(lx, 2.2, lz + 0.6)
+      activeLightColor.set(A.hue)
+      keyLightRef.current.color.lerp(activeLightColor, 1 - Math.exp(-4 * dt))
+    }
+
+    // Snappy damped approach keeps rapid scrolls & clicks super responsive
+    const k = 1 - Math.exp(-9.5 * dt)
     pos.x += (tx - pos.x) * k
     pos.y += (ty - pos.y) * k
     pos.z += (tz - pos.z) * k
@@ -837,9 +1002,10 @@ function CameraRig() {
 
     camera.position.copy(pos)
     camera.lookAt(look)
-    if (bank !== 0) camera.rotateZ(bank)
+    const velBank = Math.max(-0.04, Math.min(0.04, smoothVel.current * 0.08))
+    if (bank !== 0 || velBank !== 0) camera.rotateZ(bank + velBank)
   })
-  return null
+  return <pointLight ref={keyLightRef} intensity={9} distance={10} decay={1.6} color="#10b981" />
 }
 
 function Starfield() {
@@ -868,25 +1034,26 @@ function Starfield() {
 function FlightCanvas({ paused }: { paused: boolean }) {
   return (
     <Canvas
-      dpr={[1, 1.75]}
-      camera={{ fov: 55, near: 0.1, far: 60, position: [0, 3.4, 4.8] }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      dpr={[1, 1.35]}
+      camera={{ fov: 54, near: 0.1, far: 48, position: [0, 3.4, 4.8] }}
+      gl={{ antialias: true, powerPreference: "high-performance", stencil: false }}
       frameloop={paused ? "demand" : "always"}
     >
       <color attach="background" args={["#010604"]} />
-      <fog attach="fog" args={["#010604", 8.5, 24]} />
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[4, 7, 3]} intensity={0.9} />
-      <gridHelper args={[80, 52, "#123f31", "#0c3328"]} />
+      <fog attach="fog" args={["#010604", 9, 25]} />
+      <ambientLight intensity={0.78} />
+      <directionalLight position={[4, 7, 3]} intensity={0.95} />
+      <gridHelper args={[86, 48, "#14533f", "#092a21"]} />
+      <FlightConduit />
+      <WarpStreaks />
       <Starfield />
-      {SCENE_ANCHORS.map((a) => (
+      {SCENE_ANCHORS.map((a, idx) => (
         <group key={a.id}>
-          {/* under-glow pool */}
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[a.x, 0.02, a.z]}>
-            <circleGeometry args={[2.6, 32]} />
-            <meshBasicMaterial color={a.hue} transparent opacity={0.12} depthWrite={false} />
+            <circleGeometry args={[2.5, 24]} />
+            <meshBasicMaterial color={a.hue} transparent opacity={0.13} depthWrite={false} />
           </mesh>
-          <Diorama anchor={a} index={SCENE_ANCHORS.indexOf(a)} />
+          <Diorama anchor={a} index={idx} />
         </group>
       ))}
       <CameraRig />

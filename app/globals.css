@@ -853,15 +853,15 @@ html.lenis-on {
 
 .sw-chrome {
   position: fixed;
-  /* Clear the fixed site header (h-16 + border + gradient rule). */
-  top: 4.75rem;
+  /* Sit cleanly flush beneath the fixed site header */
+  top: 3.95rem;
   left: 0;
   right: 0;
   z-index: 30;
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .sw-chrome-top {
@@ -922,10 +922,9 @@ html.lenis-on {
   z-index: 10;
 }
 
-/* One full-viewport segment per scene. The sticky inner panel holds
-   dead-center while the segment scrolls past — text never drifts. */
+/* Snappy 106vh segment cadence makes scrolling all 8 stops quick & crisp. */
 .sw-seg {
-  height: 100vh;
+  height: 106vh;
 }
 
 .sw-seg-inner {
@@ -936,7 +935,7 @@ html.lenis-on {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 84px 16px 48px;
+  padding: 76px 20px 68px;
 }
 
 /* Panel crossfade — driven by .sw-seg-active, zero per-frame JS.
@@ -1105,8 +1104,8 @@ html.lenis-on body {
 
 .sw-giant {
   position: absolute;
-  right: -6px;
-  top: 34px;
+  right: 4px;
+  top: 8px;
   z-index: -1;
   display: flex;
   flex-direction: column;
@@ -1131,18 +1130,18 @@ html.lenis-on body {
 
 .sw-card {
   position: relative;
-  max-width: 620px;
-  background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  border-radius: 10px;
+  max-width: 600px;
+  background: linear-gradient(155deg, rgba(2, 16, 14, 0.72), rgba(0, 6, 8, 0.58));
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  border-radius: 14px;
   padding: 22px 24px;
-  box-shadow: 0 0 40px rgba(16, 185, 129, 0.14);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(103, 232, 249, 0.14);
+  backdrop-filter: blur(8px);
 }
 
 .sw-card-final {
-  border-color: rgba(6, 182, 212, 0.55);
-  box-shadow: 0 0 50px rgba(6, 182, 212, 0.2);
+  border-color: rgba(16, 185, 129, 0.42);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55), 0 0 36px rgba(16, 185, 129, 0.12), inset 0 1px 0 rgba(167, 243, 208, 0.18);
 }
 
 .sw-card-eyebrow {
@@ -1381,8 +1380,331 @@ html.lenis-on body {
 /* World scrolled out of view — drop the fixed sky/HUD layers. */
 .sw-wrap.sw-offstage .sw-canvas,
 .sw-wrap.sw-offstage .sw-stage,
+/* ---- Interactive waypoint flight rail & UPLINK topology map ---- */
+
+.sw-waypoint-rail {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: rgba(2, 10, 12, 0.78);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.sw-waypoint-track {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sw-waypoint-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #22d3ee);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+  transition: width 0.12s linear;
+}
+
+.sw-waypoint-btn {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+}
+
+.sw-waypoint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sw-waypoint-btn.is-visited .sw-waypoint-dot {
+  background: #10b981;
+}
+
+.sw-waypoint-btn.is-active .sw-waypoint-dot {
+  background: #22d3ee;
+  transform: scale(1.65);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.9);
+}
+
+.sw-waypoint-btn:hover .sw-waypoint-dot {
+  transform: scale(1.5);
+  background: #a5f3fc;
+}
+
+.sw-waypoint-tip {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  background: rgba(0, 0, 0, 0.9);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #a5f3fc;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.sw-waypoint-btn:hover .sw-waypoint-tip,
+.sw-waypoint-btn:focus-visible .sw-waypoint-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.sw-seg-active .sw-panel.sw-panel-uplink {
+  padding-bottom: 36px;
+}
+
+.sw-panel-uplink {
+  align-items: center;
+}
+
+.sw-uplink-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .sw-uplink-grid {
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 28px;
+  }
+}
+
+.sw-map-card {
+  border-radius: 14px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: linear-gradient(155deg, rgba(2, 16, 18, 0.84), rgba(0, 6, 8, 0.72));
+  backdrop-filter: blur(8px);
+  padding: 16px 18px 10px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+}
+
+.sw-map-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #6ee7b7;
+  margin-bottom: 6px;
+}
+
+.sw-map-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.sw-map-node circle:first-child {
+  transition: r 0.2s ease, stroke-width 0.2s ease;
+}
+
+.sw-map-node:hover circle:first-child,
+.sw-map-node:focus-visible circle:first-child {
+  stroke-width: 2;
+}
+
+.sw-map-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  fill: rgba(226, 232, 240, 0.85);
+}
+
+/* ---- Luminous spatial warp crossfade (3D ↔ Hero, zero black blink) ---- */
+
+.sw-portal-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.14), rgba(2, 12, 14, 0.42) 52%, rgba(1, 5, 7, 0.72) 100%);
+  backdrop-filter: blur(0px);
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 200ms ease;
+}
+
+.sw-portal-veil.is-closing {
+  opacity: 1;
+  backdrop-filter: blur(14px);
+}
+
+.sw-portal-veil.is-opening {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 480ms ease;
+}
+
+.sw-portal-ring {
+  position: absolute;
+  width: 24vmin;
+  height: 24vmin;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(103, 232, 249, 0.7);
+  box-shadow:
+    0 0 42px rgba(16, 185, 129, 0.45),
+    inset 0 0 28px rgba(34, 211, 238, 0.25);
+  opacity: 0;
+  transform: scale(0.35);
+}
+
+.sw-portal-glow {
+  position: absolute;
+  width: 48vmin;
+  height: 48vmin;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.24), rgba(16, 185, 129, 0.1) 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.sw-portal-veil.is-closing .sw-portal-ring {
+  animation: portalRingCharge 210ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.sw-portal-veil.is-opening .sw-portal-ring {
+  animation: portalRingBurst 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sw-portal-veil.is-closing .sw-portal-glow,
+.sw-portal-veil.is-opening .sw-portal-glow {
+  animation: portalGlowPulse 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes portalRingCharge {
+  from { opacity: 0; transform: scale(1.65); }
+  to { opacity: 0.9; transform: scale(0.65); }
+}
+
+@keyframes portalRingBurst {
+  from { opacity: 0.85; transform: scale(0.65); }
+  to { opacity: 0; transform: scale(6.5); }
+}
+
+@keyframes portalGlowPulse {
+  0% { opacity: 0; transform: scale(0.5); }
+  35% { opacity: 0.95; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+.sw-layer-transition {
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+  transform-origin: center center;
+}
+
+.sw-layer-transition.is-leaving {
+  opacity: 0.12;
+  transform: scale(1.07);
+  filter: blur(8px);
+}
+
+.sw-layer-transition.is-entering {
+  animation: worldPortalArrive 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes worldPortalArrive {
+  from {
+    opacity: 0.2;
+    transform: scale(0.95);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.main-portal-wrap {
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+  transform-origin: center top;
+}
+
+.main-portal-wrap.is-departing {
+  opacity: 0.15;
+  transform: scale(1.05);
+  filter: blur(6px);
+}
+
+.main-portal-wrap.is-arriving {
+  animation: heroPortalArrive 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroPortalArrive {
+  from {
+    opacity: 0.18;
+    transform: translateY(10px) scale(0.945);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Soft dissolve when scrolling naturally out of 08/8 UPLINK into the Hero */
+.sw-stage {
+  transition: opacity 120ms linear;
+}
+
+.sw-chrome,
+.sw-float,
+.sw-waypoint-rail {
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sw-wrap::after {
+  content: "";
+  position: relative;
+  display: block;
+  height: 28vh;
+  margin-top: -28vh;
+  pointer-events: none;
+  z-index: 15;
+  background: linear-gradient(to bottom, transparent 0%, rgba(2, 6, 10, 0.65) 55%, rgba(2, 6, 10, 0.96) 100%);
+}
+
 .sw-wrap.sw-offstage .sw-chrome,
-.sw-wrap.sw-offstage .sw-float {
+.sw-wrap.sw-offstage .sw-float,
+.sw-wrap.sw-offstage .sw-waypoint-rail {
   display: none;
 }
 
@@ -1433,4 +1755,134 @@ html.lenis-on body {
     animation: none;
     opacity: 0.7;
   }
+}
+
+
+/* =====================================================
+   FRONTIER UI EFFECTS — Border Beam, Aurora, Grain,
+   Architecture Beam Dash, Dossier Slide-In
+   ===================================================== */
+
+/* Subtle atmospheric aurora color field (zero FPS cost) */
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+.aurora-backdrop {
+  background:
+    radial-gradient(650px circle at 18% 14%, rgba(16, 185, 129, 0.11), transparent 62%),
+    radial-gradient(720px circle at 84% 26%, rgba(6, 182, 212, 0.10), transparent 60%),
+    radial-gradient(680px circle at 52% 84%, rgba(59, 130, 246, 0.08), transparent 65%);
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+/* Whisper-soft SVG film grain texture */
+.grain-overlay {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Conic-gradient orbiting border beam on the flagship Bento card */
+@keyframes border-beam-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.border-beam-wrap {
+  position: relative;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.border-beam-wrap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180%;
+  height: 180%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(16, 185, 129, 0.9) 325deg,
+    rgba(34, 211, 238, 1) 348deg,
+    transparent 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: border-beam-spin 6.5s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.border-beam-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Traveling dashed beam on the Architecture trace SVG */
+@keyframes arch-dash-move {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.arch-beam-dash {
+  animation: arch-dash-move 1.2s linear infinite;
+}
+
+/* Slide-over project dossier drawer */
+@keyframes dossier-enter {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.dossier-slide-in {
+  animation: dossier-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-backdrop,
+  .border-beam-wrap::before,
+  .arch-beam-dash,
+  .dossier-slide-in {
+    animation: none !important;
+  }
+}
+
+/* X-Ray blueprint inspector outlines (toggled by Ctrl+Shift+X / Dock / Ctrl+K) */
+body.xray-active section[id] {
+  outline: 1px dashed rgba(34, 211, 238, 0.5) !important;
+  outline-offset: -4px;
+  position: relative;
+}
+
+body.xray-active section[id]::before {
+  content: "<section #" attr(id) ">";
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  z-index: 40;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #67e8f9;
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  pointer-events: none;
 }
