@@ -1,160 +1,194 @@
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
-import { TerminalStrip } from "./TerminalStrip"
-import { ASCIIArt } from "./ASCIIArt"
-import { securityProjectsData, collapsedProjectsData } from "../lib/data"
+import { ArrowUpRight } from "lucide-react"
+import { ParticleWordmark } from "./ParticleWordmark"
+import { SpotlightTiltCard } from "./SpotlightTiltCard"
+import { CipherText } from "./CipherText"
+import { LiveTelemetryTiles } from "./LiveTelemetryTiles"
+import { ProjectDossierDrawer } from "./ProjectDossierDrawer"
+import { securityProjectsData, collapsedProjectsData, type SecurityProject } from "../lib/data"
 import { useScrollReveal } from "../hooks/useScrollReveal"
 
-/**
- * Declared at module scope on purpose. Defining it inside ProjectsSection would
- * make it a new component type on every parent render, remounting every card.
- * The staggered entrance is pure CSS so there's no per-card state or timer.
- */
-function HackerProjectCard({
+function BentoProjectCard({
   project,
   index,
+  layout = "standard",
+  beam = false,
+  onOpenDossier,
 }: {
-  project: (typeof securityProjectsData)[number]
+  project: SecurityProject
   index: number
+  layout?: "standard" | "wide" | "banner"
+  beam?: boolean
+  onOpenDossier: () => void
 }) {
+  const isHorizontal = layout === "wide" || layout === "banner"
+  const spanClass =
+    layout === "banner"
+      ? "md:col-span-2 lg:col-span-3"
+      : layout === "wide"
+        ? "md:col-span-2"
+        : ""
+
   return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="card-rise block relative bg-black border-2 border-emerald-500/30 rounded-lg p-3 sm:p-4 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:border-emerald-500 hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transition-all duration-300 overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-      style={{ animationDelay: `${index * 100}ms` }}
-    >
-      <div className="absolute inset-0 scanlines opacity-30 pointer-events-none" aria-hidden="true"></div>
+    <SpotlightTiltCard className={`h-full ${spanClass}`}>
+      <div className={`relative h-full rounded-xl overflow-hidden ${beam ? "border-beam-wrap p-[1.5px]" : ""}`}>
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={onOpenDossier}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault()
+              onOpenDossier()
+            }
+          }}
+          className={`card-rise h-full w-full text-left flex flex-col relative bg-slate-950/85 backdrop-blur-md rounded-[11px] p-4 transition-all duration-300 overflow-hidden group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+            beam
+              ? "border border-emerald-400/20"
+              : "border border-emerald-500/20 hover:border-cyan-400/55"
+          }`}
+          style={{ animationDelay: `${index * 60}ms` }}
+        >
+          <div
+            className={`relative z-10 flex flex-1 ${
+              isHorizontal ? "flex-col lg:flex-row gap-4 lg:gap-5 items-stretch" : "flex-col gap-3"
+            }`}
+          >
+            <div
+              className={`relative overflow-hidden rounded-lg border border-emerald-500/15 bg-black shrink-0 ${
+                layout === "banner"
+                  ? "lg:w-[30%] aspect-[16/9]"
+                  : layout === "wide"
+                    ? "lg:w-[46%] aspect-[16/10]"
+                    : "w-full aspect-[16/10]"
+              }`}
+            >
+              <Image
+                src={project.img}
+                alt={`${project.title} preview`}
+                fill
+                sizes={
+                  layout === "wide" || layout === "banner"
+                    ? "(min-width: 1024px) 460px, 100vw"
+                    : "(min-width: 1024px) 380px, 100vw"
+                }
+                loading={index < 3 ? "eager" : "lazy"}
+                priority={index === 0}
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
 
-      <div className="relative z-10">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <span className="inline-block w-3 h-3 bg-emerald-500 rounded-full motion-safe:animate-pulse" aria-hidden="true"></span>
-            <span className="text-xs font-mono text-emerald-500">{project.tag}</span>
+            <div className="flex flex-col justify-between flex-1 min-w-0 font-mono">
+              <div>
+                <span className="text-[10px] text-emerald-400/90 uppercase tracking-wider">
+                  {project.tag}
+                </span>
+                <h3
+                  className={`font-bold text-gray-100 group-hover:text-cyan-200 transition-colors mt-1 ${
+                    isHorizontal ? "text-lg sm:text-xl" : "text-base"
+                  }`}
+                >
+                  {project.title}
+                </h3>
+                <p className="text-xs text-gray-400 leading-relaxed mt-1.5 line-clamp-2">
+                  {project.summary}
+                </p>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between gap-2 text-[11px]">
+                <span className="text-cyan-300/90 group-hover:text-cyan-200">Dossier →</span>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-0.5 text-gray-400 hover:text-emerald-300 transition-colors"
+                >
+                  {project.sourceUrl && project.sourceUrl !== project.url ? "Live" : "Source"}
+                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
-          <span className="text-xs font-mono text-emerald-400/80" aria-hidden="true">#{String(index + 1).padStart(2, '0')}</span>
         </div>
-
-        <Image
-          src={project.img}
-          alt={`${project.title} preview`}
-          width={800}
-          height={800}
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-          loading={index < 3 ? "eager" : "lazy"}
-          priority={index === 0}
-          className="w-full h-36 object-cover rounded border border-emerald-500/20 mb-3 group-hover:border-emerald-500/50 transition-colors"
-        />
-
-        <h3 className="text-base font-bold font-mono text-emerald-400 mb-2 group-hover:text-emerald-300 transition-colors">
-          {project.title}
-        </h3>
-
-        <p className="text-xs text-gray-400 font-mono leading-relaxed">
-          {project.description}
-        </p>
-
-        <div className="mt-4 flex items-center justify-between text-xs font-mono" aria-hidden="true">
-          <div className="flex items-center gap-2">
-            <span className="text-emerald-500 motion-safe:animate-pulse">&gt;</span>
-            <span className="text-gray-400 group-hover:text-emerald-300 transition-colors">View project</span>
-          </div>
-          <span className="text-emerald-500 group-hover:translate-x-1 transition-transform inline-block">→</span>
-        </div>
-        <span className="sr-only">(opens in a new tab)</span>
       </div>
-
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-    </a>
+    </SpotlightTiltCard>
   )
 }
 
 export function ProjectsSection() {
   const ref = useScrollReveal<HTMLElement>()
+  const [dossierIndex, setDossierIndex] = useState<number | null>(null)
+  const orderIndices = [0, 1, 2, 4, 5, 3]
 
   return (
     <section
       ref={ref}
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-950 via-black to-slate-950 overflow-hidden"
+      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden"
     >
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:20px_20px]"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-500/5 to-transparent"></div>
-      </div>
-
-      <TerminalStrip label="[PROJECTS.EXE]" meta="selected systems • security & AI infrastructure" />
-
-      <div className="container mx-auto max-w-7xl mt-6 space-y-8 relative z-10">
-        <div className="text-center mb-8">
-          <ASCIIArt
-            text="╔═══════════════════════════════════════════════════════════════╗\n║                                                                       ║\n║     ██████╗ ██████╗  ██████╗      ██╗███████╗ ██████╗████████╗     ║\n║     ██╔══██╗██╔══██╗██╔═══██╗     ██║██╔════╝██╔════╝╚══██╔══╝     ║\n║     ██████╔╝██████╔╝██║   ██║     ██║█████╗  ██║        ██║        ║\n║     ██╔═══╝ ██╔══██╗██║   ██║██   ██║██╔══╝  ██║        ██║        ║\n║     ██║     ██║  ██║╚██████╔╝╚█████╔╝███████╗╚██████╗   ██║        ║\n║     ╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚════╝ ╚══════╝ ╚═════╝   ╚═╝        ║\n║                                                                       ║\n╚═══════════════════════════════════════════════════════════════╝"
-            delay={500}
-          />
+      <div className="container mx-auto max-w-6xl space-y-6 relative z-10">
+        <div className="text-center">
+          <ParticleWordmark text="PROJECTS" />
         </div>
 
-        {/* Header Label */}
-        <div className="scroll-reveal flex items-center justify-between mb-4 border-b border-emerald-500/20 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-emerald-500 rounded-full motion-safe:animate-pulse" aria-hidden="true"></span>
-            <h2 id="projects-heading" className="text-base sm:text-lg font-mono text-emerald-400 font-bold">
-              <span aria-hidden="true">$ ./</span>projects<span aria-hidden="true"> --selected</span>
-            </h2>
-          </div>
-          <span className="text-xs font-mono text-emerald-400/90">[{securityProjectsData.length} SELECTED BUILDS]</span>
+        <h2 id="projects-heading" className="sr-only">
+          Projects
+        </h2>
+
+        <div className="scroll-reveal delay-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+          {orderIndices.map((dataIdx, slot) => {
+            const project = securityProjectsData[dataIdx]
+            const layout = slot === 0 ? "wide" : slot === 5 ? "banner" : "standard"
+            return (
+              <BentoProjectCard
+                key={project.title}
+                project={project}
+                index={dataIdx}
+                layout={layout}
+                beam={dataIdx === 0}
+                onOpenDossier={() => setDossierIndex(dataIdx)}
+              />
+            )
+          })}
         </div>
 
-        {/* Featured Security & AI Agent Grid */}
-        <div className="scroll-reveal delay-1">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {securityProjectsData.map((project, i) => (
-              <HackerProjectCard key={`security-${i}`} project={project} index={i} />
-            ))}
-          </div>
+        <div className="scroll-reveal delay-2">
+          <LiveTelemetryTiles />
         </div>
 
-        {/* Collapsed Secondary / Web & Research Projects */}
-        <div className="scroll-reveal delay-2 mt-8 sm:mt-12 bg-black border border-emerald-500/20 rounded-lg p-4 sm:p-6 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
-          <div className="flex items-center justify-between mb-4 border-b border-emerald-500/20 pb-2">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-emerald-500/70 rounded-full"></span>
-              <h3 className="text-xs sm:text-sm font-mono text-emerald-400 font-semibold">Other public work</h3>
-            </div>
-            <span className="text-[10px] sm:text-xs font-mono text-emerald-400/80">hyperlinks active</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
-            {collapsedProjectsData.map((project, i) => (
-              <a
-                key={i}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col p-2.5 rounded border border-emerald-500/25 bg-emerald-500/5 hover:bg-emerald-500/10 hover:border-emerald-500/50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] font-mono text-emerald-400/90 group-hover:text-emerald-400 transition-colors">
-                    [{project.tag}]
-                  </span>
-                  <span className="text-emerald-400/80 group-hover:translate-x-0.5 transition-transform text-xs">↗</span>
-                </div>
-                <span className="font-mono text-xs text-emerald-300 group-hover:text-white font-medium truncate">
-                  {project.title}
-                </span>
-              </a>
-            ))}
-          </div>
+        {/* Minimal compact links for secondary builds */}
+        <div className="scroll-reveal delay-2 flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-xs text-gray-400">
+          <span className="text-[10px] text-gray-600 uppercase tracking-wider">More:</span>
+          {collapsedProjectsData.map((p) => (
+            <a
+              key={p.title}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-emerald-300 transition-colors"
+            >
+              {p.title}
+              <ArrowUpRight className="w-3 h-3 text-gray-600" aria-hidden="true" />
+            </a>
+          ))}
         </div>
 
-        <div className="text-center mt-8">
-          <p className="text-xs font-mono text-emerald-400/80">
-            [*] Selected builds: {securityProjectsData.length} | Other public work: {collapsedProjectsData.length} | Status: ✓ ONLINE
-          </p>
+        <div className="hidden">
+          <CipherText text="projects" />
         </div>
       </div>
+
+      <ProjectDossierDrawer
+        projects={securityProjectsData}
+        index={dossierIndex}
+        onClose={() => setDossierIndex(null)}
+        onSelectIndex={(next) => setDossierIndex(next)}
+      />
     </section>
   )
 }
