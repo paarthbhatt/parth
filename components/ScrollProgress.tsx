@@ -31,29 +31,17 @@ export function ScrollProgress() {
   }, [])
 
   return (
-    <>
-      {/* Top progress bar */}
-      <div className="scroll-progress-track">
-        <div
-          className="scroll-progress-bar"
-          style={{ width: `${progress}%` }}
-          role="progressbar"
-          aria-valuenow={Math.round(progress)}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          {progress > 2 && <div className="scroll-progress-comet" aria-hidden="true" />}
-        </div>
-      </div>
-
-      {/* Floating percentage badge */}
+    <div className="scroll-progress-track">
       <div
-        className="scroll-progress-badge"
-        style={{ opacity: progress > 2 ? 1 : 0 }}
-        aria-hidden="true"
+        className="scroll-progress-bar"
+        style={{ width: `${progress}%` }}
+        role="progressbar"
+        aria-valuenow={Math.round(progress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
       >
-        <span className="text-[10px] font-mono text-emerald-400">{Math.round(progress)}%</span>
+        {progress > 2 && <div className="scroll-progress-comet" aria-hidden="true" />}
       </div>
-    </>
+    </div>
   )
 }
