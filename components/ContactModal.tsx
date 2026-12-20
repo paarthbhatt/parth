@@ -1,8 +1,8 @@
 "use client"
 
-import { Mail, Phone, MapPin, Clock, X } from "lucide-react"
+import { Mail, Phone, MapPin, Clock, X, Linkedin, Github, Twitter } from "lucide-react"
 import { useModalA11y } from "@/hooks/useModalA11y"
-import { contactInfo } from "@/lib/data"
+import { contactInfo, socialLinks } from "@/lib/data"
 
 export function ContactModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const dialogRef = useModalA11y(isOpen, onClose)
@@ -85,8 +85,38 @@ export function ContactModal({ isOpen, onClose }: { isOpen: boolean; onClose: ()
             </div>
           </div>
 
-          <div className="pt-2 text-xs font-mono text-emerald-400/70 flex justify-end" aria-hidden="true">
-             <span>[CONNECTION_SECURE]</span>
+          <div className="pt-3 border-t border-emerald-500/25 flex items-center justify-between gap-2">
+            <nav aria-label="Connect links" className="flex items-center gap-2">
+              <span className="text-xs font-mono text-emerald-400/80 mr-1" aria-hidden="true">Connect:</span>
+              <a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Parth Bhatt on LinkedIn"
+                className="grid place-items-center w-9 h-9 rounded-full border border-emerald-500/35 bg-emerald-500/5 text-emerald-300 hover:border-cyan-400 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href={socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Parth Bhatt on GitHub"
+                className="grid place-items-center w-9 h-9 rounded-full border border-emerald-500/35 bg-emerald-500/5 text-emerald-300 hover:border-cyan-400 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors"
+              >
+                <Github className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href={socialLinks.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Parth Bhatt on X"
+                className="grid place-items-center w-9 h-9 rounded-full border border-emerald-500/35 bg-emerald-500/5 text-emerald-300 hover:border-cyan-400 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors"
+              >
+                <Twitter className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </nav>
+            <span className="text-[10px] font-mono text-emerald-400/70" aria-hidden="true">[CONNECTION_SECURE]</span>
           </div>
         </div>
       </div>

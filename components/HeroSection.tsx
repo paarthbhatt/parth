@@ -1,118 +1,94 @@
 "use client"
 
-import Image from "next/image"
+import { ParticleDispersion } from "./ParticleDispersion"
 import { NameDisplay } from "./NameDisplay"
-import { RotatingGlitchText } from "./RotatingGlitchText"
-import { Typewriter } from "./Typewriter"
+
+const PROOF_METRICS = [
+  { value: "DRDO", label: "Ex-SAG Intern" },
+  { value: "4×", label: "Hackathon Winner" },
+  { value: "Top 6%", label: "TryHackMe Global" },
+  { value: "6", label: "Flagship Builds" },
+]
 
 export function HeroSection({
   setIsPitchOpen,
   setIsContactOpen,
 }: { setIsPitchOpen: (open: boolean) => void; setIsContactOpen: (open: boolean) => void }) {
   return (
-    <section className="crt-flicker relative min-h-[85vh] sm:min-h-[90vh] md:min-h-[92vh] lg:min-h-screen xl:min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-black to-slate-950 px-3 sm:px-4 md:px-6 lg:px-8 py-12 sm:py-16 md:py-20">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+    <section className="relative min-h-[calc(100svh-5rem)] flex items-center overflow-hidden bg-transparent px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-24">
+      <div className="relative z-10 w-full max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left: Commanding portfolio headline, value prop, CTAs, and proof strip */}
+          <div className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+            {/* Subtle availability status eyebrow */}
+            <div className="hero-stagger-1 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/5 backdrop-blur-sm font-mono text-[11px] sm:text-xs text-emerald-300/95 mb-4">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] motion-safe:animate-pulse" aria-hidden="true" />
+              <span>Security Engineering &amp; AI Systems · New Delhi</span>
+            </div>
 
-        {/* Drifting ambient code snippets */}
-        <div className="absolute inset-0">
-          <div className="drift-1 absolute top-20 left-4 sm:left-10 text-emerald-500 font-mono text-xs sm:text-sm">
-            {"const protect = () => encrypt()"}
+            {/* Oversized Name */}
+            <h1 className="hero-stagger-2 mb-3 leading-[0.98]">
+              <NameDisplay
+                glitch={false}
+                className="!text-5xl sm:!text-6xl lg:!text-[4.5rem] xl:!text-[5.25rem] block"
+              />
+            </h1>
+
+            {/* Commanding positioning lines */}
+            <p className="hero-stagger-3 font-mono text-lg sm:text-xl md:text-2xl text-gray-100 font-semibold leading-snug mb-2.5">
+              Security Engineer &amp; AI Systems Builder
+            </p>
+            <p className="hero-stagger-4 font-mono text-sm sm:text-base text-cyan-300/90 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-6">
+              Breaking and securing LLM agents, MCP runtimes, and web applications — turning offensive research into open-source defensive controls.
+            </p>
+
+            {/* Primary Actions */}
+            <div className="hero-stagger-5 flex flex-wrap gap-3.5 justify-center lg:justify-start items-center mb-7">
+              <a
+                href="/Parth_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cyber-btn group"
+                aria-label="Open Resume PDF"
+              >
+                <span className="cyber-btn__label">RESUME</span>
+              </a>
+              <button type="button" onClick={() => setIsPitchOpen(true)} className="cyber-btn" aria-label="Open My Pitch">
+                <span className="cyber-btn__label">MY&nbsp;PITCH</span>
+              </button>
+              <button type="button" onClick={() => setIsContactOpen(true)} className="cyber-btn" aria-label="Open Hire Me">
+                <span className="cyber-btn__label">HIRE&nbsp;ME</span>
+              </button>
+            </div>
+
+            {/* Verified Proof-Point Strip */}
+            <div className="hero-stagger-5 pt-5 border-t border-emerald-500/20 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl mx-auto lg:mx-0 font-mono">
+              {PROOF_METRICS.map((item) => (
+                <div key={item.label} className="text-center lg:text-left">
+                  <div className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-none">
+                    {item.value}
+                  </div>
+                  <div className="text-[11px] text-gray-400 mt-1.5 uppercase tracking-wider">
+                    {item.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="drift-2 absolute top-40 right-4 sm:right-20 text-cyan-500 font-mono text-xs sm:text-sm">
-            {"# cyber-threat-intel"}
+
+          {/* Right: Large interactive pixel-dispersion portrait focal anchor */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
+            <div className="hero-stagger-1 relative group">
+              <div className="avatar-outer-ring-2" />
+              <div className="avatar-outer-ring" />
+              <div className="absolute -inset-3 bg-gradient-to-tr from-emerald-500/40 via-cyan-400/25 to-blue-500/30 rounded-full blur-2xl opacity-70 group-hover:opacity-95 transition-opacity motion-safe:animate-pulse" />
+              <ParticleDispersion
+                src="/parth-bhatt-portrait.webp"
+                alt="Parth Bhatt"
+                className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-[22rem] xl:h-[22rem]"
+              />
+            </div>
           </div>
-          <div className="drift-3 absolute bottom-40 left-4 sm:left-20 text-blue-500 font-mono text-xs sm:text-sm">
-            {'$ sudo analyze --network'}
-          </div>
-          <div className="drift-4 absolute bottom-20 right-4 sm:right-10 text-green-500 font-mono text-xs sm:text-sm">
-            {"// zero_day_protection"}
-          </div>
-        </div>
-
-        {/* Ambient orbs */}
-        <div className="absolute top-1/4 left-1/5 w-32 sm:w-52 h-32 sm:h-52 bg-emerald-500/10 rounded-full blur-3xl motion-safe:animate-pulse"></div>
-        <div className="absolute top-2/3 right-1/4 w-36 sm:w-60 h-36 sm:h-60 bg-cyan-500/10 rounded-full blur-3xl motion-safe:animate-pulse delay-1000"></div>
-        <div className="absolute bottom-1/3 left-1/3 w-28 sm:w-48 h-28 sm:h-48 bg-blue-500/10 rounded-full blur-3xl motion-safe:animate-pulse delay-2000"></div>
-      </div>
-
-      <div className="relative z-10 text-center max-w-6xl mx-auto w-full">
-
-        {/* Avatar — stagger 1 */}
-        <div className="hero-stagger-1 mb-6 sm:mb-7 md:mb-8 flex justify-center">
-          <div className="relative group">
-            {/* Outer double-glow rings */}
-            <div className="avatar-outer-ring-2" />
-            <div className="avatar-outer-ring" />
-            {/* Inner emerald pulse halo */}
-            <div className="absolute -inset-1 sm:-inset-1.5 md:-inset-2 bg-emerald-500 rounded-full blur-lg opacity-50 group-hover:opacity-75 transition-opacity motion-safe:animate-pulse"></div>
-            <Image
-              src="/parth-bhatt-portrait.webp"
-              alt="Parth Bhatt"
-              width={400}
-              height={400}
-              sizes="(min-width: 1024px) 160px, (min-width: 768px) 128px, (min-width: 640px) 112px, 96px"
-              priority
-              fetchPriority="high"
-              className="relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-40 lg:h-40 rounded-full border-2 border-emerald-500 shadow-[0_0_40px_rgba(16,185,129,0.5)]"
-            />
-          </div>
-        </div>
-
-        {/* Name — stagger 2 */}
-        <h1 className="hero-stagger-2 mb-3 sm:mb-4 md:mb-5 lg:mb-6">
-          <NameDisplay glitch={false} />
-        </h1>
-
-        {/* Rotating subtitle — stagger 3 */}
-        <div className="hero-stagger-3 mb-6 sm:mb-7 md:mb-8 lg:mb-10">
-          <RotatingGlitchText
-            items={[
-              "Security Engineer • AI Systems Builder",
-              "Former DRDO (SAG) Cybersecurity Intern",
-              "Building LLM security tools, agent runtimes, and AppSec infrastructure",
-              "I build systems that make AI software easier to inspect and trust.",
-              "Entropy Firewall • Agentyc • SecretVault",
-              "Top 6% TryHackMe • 4× Hackathon Winner",
-              "CAISO • CAIT • CATP • arcX Threat Intel Analyst",
-            ]}
-          />
-        </div>
-
-        {/* Typewriter lines — stagger 4 */}
-        <div className="hero-stagger-4 space-y-1 sm:space-y-1.5 md:space-y-2 mb-6 sm:mb-7 md:mb-8 lg:mb-10 px-2">
-          <Typewriter
-            text="[✓] certs verified • CAISO • CAIT • CATP • arcX • GitHub Foundations"
-            delay={200}
-            speed={18}
-            className="font-mono text-emerald-400 text-[10px] sm:text-xs md:text-sm"
-          />
-          <br />
-          <Typewriter
-            text="[INFO] AI Security • Agentic Systems • AppSec • Security Infrastructure"
-            delay={700}
-            speed={18}
-            className="font-mono text-cyan-400 text-[10px] sm:text-xs md:text-sm"
-          />
-        </div>
-
-        {/* Buttons — stagger 5 */}
-        <div className="hero-stagger-5 flex flex-col sm:flex-row gap-3 sm:gap-3.5 md:gap-4 justify-center items-center px-2">
-          <a
-            href="/Parth_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cyber-btn group"
-            aria-label="Open Resume PDF"
-          >
-            <span className="cyber-btn__label">RESUME</span>
-          </a>
-          <button type="button" onClick={() => setIsPitchOpen(true)} className="cyber-btn" aria-label="Open My Pitch">
-            <span className="cyber-btn__label">MY&nbsp;PITCH</span>
-          </button>
-          <button type="button" onClick={() => setIsContactOpen(true)} className="cyber-btn" aria-label="Open Hire Me">
-            <span className="cyber-btn__label">HIRE&nbsp;ME</span>
-          </button>
         </div>
       </div>
     </section>
