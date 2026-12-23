@@ -5,6 +5,7 @@ import { Component, useCallback, useEffect, useRef, useState, type ReactNode } f
 import { NameDisplay } from "./NameDisplay"
 import { achievementsData } from "../lib/data"
 import { WORLD_PROGRESS } from "./worldProgress"
+import { shouldReduceMotion } from "../hooks/usePrefersReducedMotion"
 
 /* The 3D flight is client-only and code-split: visitors who skip the world
    (or return for a second look) never download the WebGL bundle. */
@@ -39,8 +40,8 @@ const SCENES: WorldScene[] = [
 /** Same gating as the 3D scene — kept local so the bundle stays split. */
 function isStaticMode(): boolean {
   if (typeof window === "undefined") return true
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true
-  if (window.matchMedia("(hover: none), (max-width: 767px)").matches) return true
+  if (shouldReduceMotion()) return true
+  if (window.matchMedia("(any-hover: none), (max-width: 767px)").matches) return true
   return false
 }
 

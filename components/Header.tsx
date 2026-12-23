@@ -1,3 +1,7 @@
+"use client"
+
+import { useMotionControl } from "../hooks/usePrefersReducedMotion"
+
 export function Header({
   introDone,
   show3D = false,
@@ -9,6 +13,8 @@ export function Header({
   onToggle3D?: () => void
   onOpenPalette?: () => void
 }) {
+  const { systemReduced, effectiveReduced, toggle } = useMotionControl()
+
   return (
     <header
       className={[
@@ -36,6 +42,27 @@ export function Header({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggle}
+              aria-pressed={!effectiveReduced}
+              title={
+                effectiveReduced
+                  ? systemReduced
+                    ? "Visual effects paused by OS reduced-motion setting. Click to enable."
+                    : "Visual effects paused. Click to enable."
+                  : "Visual effects enabled. Click to pause."
+              }
+              className={`px-2 py-1 rounded font-mono text-[10px] sm:text-xs border transition-colors ${
+                effectiveReduced && systemReduced
+                  ? "border-amber-400/70 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
+                  : effectiveReduced
+                  ? "border-slate-600 bg-black/60 text-slate-400 hover:text-emerald-300 hover:border-emerald-400/60"
+                  : "border-emerald-500/35 bg-emerald-500/5 text-emerald-300/90 hover:bg-emerald-500/15 hover:border-emerald-400"
+              }`}
+            >
+              {effectiveReduced ? (systemReduced ? "[ENABLE_FX]" : "[FX:OFF]") : "[FX:ON]"}
+            </button>
             {onToggle3D && (
               <button
                 type="button"

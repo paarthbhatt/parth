@@ -22,6 +22,7 @@ import { AchievementsSection } from "@/components/AchievementsSection"
 import { ContactSection } from "@/components/ContactSection"
 import { ContactModal } from "@/components/ContactModal"
 import { PitchModal } from "@/components/PitchModal"
+import { shouldReduceMotion } from "@/hooks/usePrefersReducedMotion"
 
 const ScrollWorld = dynamic(
   () => import("@/components/ScrollWorld").then((m) => m.ScrollWorld),
@@ -94,10 +95,7 @@ export default function App() {
     transitionTimerRef.current.forEach((id) => window.clearTimeout(id))
     transitionTimerRef.current = []
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (prefersReduced) {
+    if (shouldReduceMotion()) {
       swap()
       return
     }

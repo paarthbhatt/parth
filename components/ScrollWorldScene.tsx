@@ -5,6 +5,7 @@ import * as THREE from "three"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { Float, Sparkles } from "@react-three/drei"
 import { WORLD_PROGRESS, camUFromP } from "./worldProgress"
+import { shouldReduceMotion } from "../hooks/usePrefersReducedMotion"
 
 /* ───────────────────────────────────────────────
    ScrollWorldScene — the 3D flight.
@@ -66,8 +67,8 @@ function holdSpin(g: number): number {
 export function renderAsStatic(skip: boolean): boolean {
   if (skip) return true
   if (typeof window === "undefined") return true
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true
-  if (window.matchMedia("(hover: none), (max-width: 767px)").matches) return true
+  if (shouldReduceMotion()) return true
+  if (window.matchMedia("(any-hover: none), (max-width: 767px)").matches) return true
   return false
 }
 

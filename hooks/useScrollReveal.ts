@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { shouldReduceMotion } from "./usePrefersReducedMotion"
 
 /**
  * useScrollReveal
@@ -22,7 +23,7 @@ export function useScrollReveal<T extends HTMLElement>(threshold = 0.06) {
     const elements = Array.from(container.querySelectorAll<HTMLElement>(".scroll-reveal"))
     if (elements.length === 0) return
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const prefersReduced = shouldReduceMotion()
     if (prefersReduced) {
       elements.forEach((el) => el.classList.add("scroll-revealed"))
       return

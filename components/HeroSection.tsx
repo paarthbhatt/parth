@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ParticleDispersion } from "./ParticleDispersion"
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion"
 import { NameDisplay } from "./NameDisplay"
 
 const QUOTES = [
@@ -30,14 +31,15 @@ export function HeroSection({
   const [quoteIdx, setQuoteIdx] = useState(0)
   const timerRef = useRef<number | null>(null)
 
+  const prefersReducedMotion = usePrefersReducedMotion()
+
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (prefersReduced) return
+    if (prefersReducedMotion) return
     const id = window.setInterval(() => {
       setQuoteIdx((i) => (i + 1) % QUOTES.length)
     }, 5000)
     return () => window.clearInterval(id)
-  }, [])
+  }, [prefersReducedMotion])
 
   const triggerHack = () => {
     if (hackFlash) return

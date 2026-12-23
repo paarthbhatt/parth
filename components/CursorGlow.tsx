@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { shouldReduceMotion } from "../hooks/usePrefersReducedMotion"
 
 /**
  * Renders a radial-gradient spotlight that follows the cursor -- a "flashlight
@@ -18,16 +19,15 @@ export function CursorGlow() {
     const el = glowRef.current
     if (!el) return
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const coarsePointer = window.matchMedia("(pointer: coarse)")
-    if (reducedMotion.matches || coarsePointer.matches) return
-
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const finePointer = window.matchMedia("(any-pointer: fine)")
     let raf = 0
     let running = false
     let targetX = -999
     let targetY = -999
     let currentX = -999
     let currentY = -999
+    let active = false
 
     const paint = () => {
       el.style.background = `radial-gradient(600px circle at ${currentX.toFixed(1)}px ${currentY.toFixed(1)}px, rgba(16, 185, 129, 0.07) 0%, rgba(6, 182, 212, 0.04) 30%, transparent 70%)`
@@ -54,21 +54,38 @@ export function CursorGlow() {
     }
 
     const start = () => {
-      if (running) return
+      if (running || !active) return
       running = true
       raf = requestAnimationFrame(animate)
     }
 
     const onMove = (e: MouseEvent) => {
+      if (!active) return
       targetX = e.clientX
       targetY = e.clientY
       start()
     }
 
+    const syncActive = () => {
+      active = !shouldReduceMotion() && finePointer.matches
+      if (!active) {
+        running = false
+        cancelAnimationFrame(raf)
+        el.style.background = "none"
+      }
+    }
+
+    syncActive()
     window.addEventListener("mousemove", onMove, { passive: true })
+    mediaQuery.addEventListener("change", syncActive)
+    finePointer.addEventListener("change", syncActive)
+    window.addEventListener("pb-motion-change", syncActive)
 
     return () => {
       window.removeEventListener("mousemove", onMove)
+      mediaQuery.removeEventListener("change", syncActive)
+      finePointer.removeEventListener("change", syncActive)
+      window.removeEventListener("pb-motion-change", syncActive)
       cancelAnimationFrame(raf)
     }
   }, [])

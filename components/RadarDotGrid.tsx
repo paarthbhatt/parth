@@ -17,7 +17,7 @@ export function RadarDotGrid() {
   useEffect(() => {
     if (prefersReducedMotion) return
     if (typeof window === "undefined") return
-    if (window.matchMedia("(hover: none)").matches) return
+    if (window.matchMedia("(any-hover: none)").matches) return
 
     const canvas = canvasRef.current
     if (!canvas) return

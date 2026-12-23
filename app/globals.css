@@ -763,9 +763,10 @@ html.lenis-on {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion="full"]),
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
@@ -774,16 +775,16 @@ html.lenis-on {
     scroll-behavior: auto !important;
   }
 
-  html {
+  html:not([data-motion="full"]) {
     scroll-behavior: auto !important;
   }
 
   /* Purely ornamental layers that only exist to move. */
-  .scanlines::after,
-  .avatar-outer-ring,
-  .avatar-outer-ring-2,
-  .progress-shimmer,
-  .scroll-progress-comet {
+  :root:not([data-motion="full"]) .scanlines::after,
+  :root:not([data-motion="full"]) .avatar-outer-ring,
+  :root:not([data-motion="full"]) .avatar-outer-ring-2,
+  :root:not([data-motion="full"]) .progress-shimmer,
+  :root:not([data-motion="full"]) .scroll-progress-comet {
     display: none !important;
   }
 }
@@ -858,10 +859,10 @@ html.lenis-on {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boot-out {
+  :root:not([data-motion="full"]) .boot-out {
     animation: fade-in 0.3s ease reverse forwards;
   }
-  .sw-stage-scanlines {
+  :root:not([data-motion="full"]) .sw-stage-scanlines {
     opacity: 0.05;
   }
 }
@@ -988,7 +989,7 @@ html.lenis-on body {
 
 /* Touch devices: no 3D flight, and its panels only repeat the sections
    below — drop the world entirely so visitors land on the content. */
-@media (hover: none), (max-width: 767px) {
+@media (any-hover: none), (max-width: 767px) {
   .sw-wrap,
   .sw-static {
     display: none;
@@ -1027,8 +1028,8 @@ html.lenis-on body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sw-seg .sw-panel,
-  .sw-seg .sw-boot {
+  :root:not([data-motion="full"]) .sw-seg .sw-panel,
+  :root:not([data-motion="full"]) .sw-seg .sw-boot {
     transition: opacity 0.3s ease;
     transform: none;
   }
@@ -1403,16 +1404,16 @@ html.lenis-on body {
   100% { box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0), 0 0 0 rgba(34, 211, 238, 0); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sw-boot-skip {
+.sw-boot-skip {
   margin-top: 10px;
 }
 
-.sw-boot-hint {
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .sw-boot-hint {
     animation: none;
     opacity: 0.8;
   }
-  .sw-progress-fill {
+  :root:not([data-motion="full"]) .sw-progress-fill {
     transition: none;
   }
 }
@@ -1801,7 +1802,7 @@ html.lenis-on body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sw-sky-fallback::after {
+  :root:not([data-motion="full"]) .sw-sky-fallback::after {
     animation: none;
     opacity: 0.7;
   }
@@ -1916,10 +1917,10 @@ html.lenis-on body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-backdrop,
-  .border-beam-wrap::before,
-  .arch-beam-dash,
-  .dossier-slide-in {
+  :root:not([data-motion="full"]) .aurora-backdrop,
+  :root:not([data-motion="full"]) .border-beam-wrap::before,
+  :root:not([data-motion="full"]) .arch-beam-dash,
+  :root:not([data-motion="full"]) .dossier-slide-in {
     animation: none !important;
   }
 }
@@ -2032,8 +2033,8 @@ body.xray-active [data-nh-node]::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wd-rgb-hover:hover { animation: none; }
-  .wd-corner { transition: opacity 150ms ease; transform: none; }
+  :root:not([data-motion="full"]) .wd-rgb-hover:hover { animation: none; }
+  :root:not([data-motion="full"]) .wd-corner { transition: opacity 150ms ease; transform: none; }
 }
 
 .wd-contact-lock {
