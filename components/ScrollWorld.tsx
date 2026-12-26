@@ -236,14 +236,14 @@ function WriteupsScene() {
 
 function SkillsScene() {
   const core = [
-    "Threat Intelligence",
-    "Vulnerability Management",
-    "Incident Response",
-    "Web App Security",
-    "AI & LLM Security",
     "Network Security",
-    "Cloud Security",
-    "DevSecOps",
+    "Web App Security",
+    "Threat Intelligence",
+    "Incident Response",
+    "Vulnerability Mgmt",
+    "LLM & AI Security",
+    "Agentic & MCP Systems",
+    "Cloud & DevSecOps",
   ]
   return (
     <div className="sw-panel">

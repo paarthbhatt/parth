@@ -5,16 +5,20 @@ import { useScrollReveal } from "../hooks/useScrollReveal"
 
 const SKILL_GROUPS = [
   {
-    label: "Security",
-    items: "Web Pentesting · AppSec · OWASP · Threat Intel · Incident Response · Network & Cloud Security · Kali",
+    label: "Network Security",
+    items: "TCP/IP & Networking · Traffic & Packet Analysis · Wireshark · Nmap · Firewall Screening · Cisco Packet Tracer · ICS Security Basics",
+  },
+  {
+    label: "Cybersecurity",
+    items: "Web Pentesting · AppSec · Vulnerability Assessment · Threat Intelligence · Incident Response · SOC Operations · OSINT · Exploit PoCs · Cloud Security · OWASP Top 10 · Burp Suite · Metasploit · Kali Linux",
   },
   {
     label: "AI & Agentic",
-    items: "LLM Security · Prompt-Injection Defense · MCP Runtime Security · AST + LLM Scanning · DevSecOps",
+    items: "AI & LLM Security · Agentic Systems & Tool Orchestration · MCP Runtime Security · Prompt-Injection & Jailbreak Defense · Adversarial Evaluation (garak) · Multi-Agent Scanning · OWASP LLM Top 10 · Local ONNX Inference · DevSecOps",
   },
   {
     label: "Stack",
-    items: "Python · TypeScript · Linux · Docker · Redis · PostgreSQL · GitHub · DSA",
+    items: "Python · TypeScript · FastAPI · Linux · Docker · Kubernetes · Redis · PostgreSQL · SQLite · GitHub Actions CI · DSA",
   },
 ]
 
