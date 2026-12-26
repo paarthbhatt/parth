@@ -42,16 +42,16 @@ const DIAGRAMS: Record<string, DiagramSpec> = {
     ],
     side: "Tenant-scoped sessions · CSRF protection · memory quarantine",
   },
-  "epimetheus-core": {
-    caption: "3-STAGE FALSE-POSITIVE REDUCTION FUNNEL",
+  "Epimetheus Red": {
+    caption: "FAIL-CLOSED ASSESSMENT & PUBLICATION GATE",
     steps: [
-      { label: "Repo Code", sub: "Raw files", accent: "cyan" },
-      { label: "Regex", sub: "Candidates", accent: "blue" },
-      { label: "AST Scope", sub: "tree-sitter", accent: "emerald" },
-      { label: "LLM Judge", sub: "Verify path", accent: "amber" },
-      { label: "Finding", sub: "CWE + OWASP", accent: "emerald" },
+      { label: "Target", sub: "Repo / MCP / URL", accent: "cyan" },
+      { label: "6 Engines", sub: "Scoped select", accent: "blue" },
+      { label: "LLM Judge", sub: "+ Repro", accent: "emerald" },
+      { label: "Pub Gate", sub: "Attested only", accent: "amber" },
+      { label: "Retest", sub: "Replay fix", accent: "emerald" },
     ],
-    side: "Drops comments, example keys & test fixtures before alert",
+    side: "SQLite security graph · Guardiant · Entropy · Leviathan · Atreides · Agentyc · Hunter",
   },
   "Agent Incident Tracker": {
     caption: "CURATED PRIMARY-SOURCE PUBLISHING FLOW",

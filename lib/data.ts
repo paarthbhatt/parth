@@ -232,26 +232,26 @@ export const securityProjectsData: SecurityProject[] = [
     },
   },
   {
-    title: "epimetheus-core",
-    tag: "AST + LLM Secret Scanner",
+    title: "Epimetheus Red",
+    tag: "AI Security Testing Platform · MIT",
     img: "/secure-app-prototype.webp",
-    summary: "Regex → tree-sitter AST scoping → LLM classifier to kill false positives.",
+    summary: "Fail-closed AI & agent assessment platform orchestrating 6 engine integrations.",
     description:
-      "Shared scanner core for Epimetheus Red combining regex candidates, tree-sitter AST context scoping, and LLM classification to filter false positives on test fixtures and comments (CWE + OWASP LLM Top 10).",
-    url: "https://github.com/paarthbhatt/epimetheus-core",
-    sourceUrl: "https://github.com/paarthbhatt/epimetheus-core",
+      "Single-operator assessment backend, CLI, local dashboard, and SQLite security graph orchestrating 6 integrations (Guardiant, Entropy, Leviathan, Atreides, Agentyc, and Hunter) with fail-closed evidence tiers and an explicit publication gate.",
+    url: "https://epimetheus-red.vercel.app",
+    sourceUrl: "https://github.com/paarthbhatt/epimetheus-red",
     dossier: {
       problem:
-        "Regex-only secret scanners bury developers in false positives from test fixtures, example placeholders, and comments — causing teams to ignore real credential leaks.",
+        "AI security tools emit noisy static hits, mock traces, and unverified findings that get presented as confirmed vulnerabilities without same-target reproduction or remediation proof.",
       architecture:
-        "3-stage pipeline: fast regex candidate extraction → tree-sitter AST syntactic context scoping → LLM classifier mapped to CWE and OWASP LLM Top 10.",
+        "Python 3.11+ FastAPI orchestration backend, CLI, local dashboard, and SQLite security graph coordinating five upstream engine submodules (Guardiant, Entropy, Leviathan, Atreides, Agentyc) plus Hunter scope-checked recon.",
       highlights: [
-        "Designed as the shared secret-detection primitive across Epimetheus Red engines.",
-        "Separates executable credential paths from non-executable comment and fixture contexts.",
-        "Structured unified findings model ready for orchestration dashboards.",
+        "Separates confirmed vulnerabilities (real LLM adjudication + same-target reproduction + persisted attestation) from code-review confirmed and static diagnostic tiers.",
+        "Explicit publication gate blocks reports, Trust Centers, and verified-fix badges on degraded or incompletely verified runs.",
+        "Remediation claims require an eligible baseline, recorded changed state, and successful replay of the original exploit.",
       ],
       limits:
-        "Active early-stage core library; precision/recall benchmarks across larger public CVE corpora are planned next.",
+        "Single-operator platform (POSIX subprocess containment, not container/microVM isolation); separate SQLite files are not multi-tenant SaaS isolation, and hosted accounts or auto-patch PRs are out of scope.",
     },
   },
   {

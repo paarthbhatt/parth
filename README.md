@@ -37,7 +37,7 @@ Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring inte
 ### 🛡️ AI & Agentic Security
 - **[Entropy Firewall](https://github.com/paarthbhatt/entropy-firewall)** — Open-source LLM security proxy benchmarked on held-out `NVIDIA/garak` (`53.2% → 75.9% → 91.7%` injection/jailbreak recall, `p50 9.95 ms` w/ INT8 ONNX short-circuit; [benchmarks](https://github.com/paarthbhatt/entropy-firewall/tree/main/benchmarks)).
 - **[Agentyc / Agent Sentinel](https://github.com/paarthbhatt/Agentyc)** — Security-focused runtime control plane for autonomous agents with policy checks, tenant-scoped telemetry, incidents, and investigation workflows.
-- **[epimetheus-core](https://github.com/paarthbhatt/epimetheus-core)** — 3-stage secret scanner (regex → `tree-sitter` AST scoping → LLM classifier) mapped to CWE & OWASP LLM Top 10.
+- **[Epimetheus Red](https://github.com/paarthbhatt/epimetheus-red)** — Security testing platform for AI apps & autonomous agents (FastAPI, CLI, SQLite security graph) orchestrating 6 integrations with fail-closed evidence tiers and an explicit publication gate ([live](https://epimetheus-red.vercel.app)).
 - **[Agent Incident Tracker](https://paarthbhatt.github.io/agent-incident-tracker/)** — Primary-source-linked public registry of 10 documented AI-agent security incidents (RSS + CC BY 4.0 JSON).
 - **[Guardiant Security](https://github.com/paarthbhatt/Guardiant)** — Multi-agent CLI security scanner targeting recurring vulnerabilities in AI-generated code.
 - **[Atreides Framework](https://github.com/paarthbhatt/Atreides)** — Agent execution architecture focused on long-context memory compaction and safer tool orchestration.

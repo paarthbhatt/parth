@@ -92,7 +92,7 @@ export function LiveTelemetryTiles() {
         <ul className="space-y-2 text-xs">
           {(repos ?? [
             { name: "Agentyc", pushed_at: "", html_url: "https://github.com/paarthbhatt/Agentyc", language: "Python" },
-            { name: "epimetheus-core", pushed_at: "", html_url: "https://github.com/paarthbhatt/epimetheus-core", language: "Python" },
+            { name: "epimetheus-red", pushed_at: "", html_url: "https://github.com/paarthbhatt/epimetheus-red", language: "Python" },
             { name: "entropy-firewall", pushed_at: "", html_url: "https://github.com/paarthbhatt/entropy-firewall", language: "Python" },
           ]).map((r) => (
             <li key={r.name}>

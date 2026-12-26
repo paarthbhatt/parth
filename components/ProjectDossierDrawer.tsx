@@ -21,11 +21,11 @@ const METRICS: Record<string, Array<{ value: string; label: string }>> = {
     { value: "MCP", label: "Proxy Gate" },
     { value: "SQL", label: "Replay Log" },
   ],
-  "epimetheus-core": [
-    { value: "3", label: "Scan Stages" },
-    { value: "AST", label: "tree-sitter" },
-    { value: "CWE", label: "+ OWASP LLM" },
-    { value: "Core", label: "Shared Lib" },
+  "Epimetheus Red": [
+    { value: "6", label: "Integrations" },
+    { value: "SQLite", label: "Sec Graph" },
+    { value: "3", label: "Evidence Tiers" },
+    { value: "MIT", label: "License" },
   ],
   "Agent Incident Tracker": [
     { value: "10", label: "Incidents" },
@@ -50,7 +50,7 @@ const METRICS: Record<string, Array<{ value: string; label: string }>> = {
 const STACK: Record<string, string[]> = {
   "Entropy Firewall": ["Python 3.11+", "ONNX", "Redis", "PostgreSQL", "Docker / K8s"],
   "Agentyc / Agent Sentinel": ["Python", "MCP Proxy", "OAuth", "HMAC", "SQL"],
-  "epimetheus-core": ["Python", "Regex", "tree-sitter", "LLM Classifier"],
+  "Epimetheus Red": ["Python 3.11+", "FastAPI", "Pydantic", "SQLite", "CLI / Dashboard"],
   "Agent Incident Tracker": ["build.py", "JSON", "RSS", "GitHub Pages"],
   "Guardiant Security": ["TypeScript", "Node.js", "Multi-Agent CLI", "GH Actions"],
   "Atreides Framework": ["TypeScript", "MCP", "State Compaction"],

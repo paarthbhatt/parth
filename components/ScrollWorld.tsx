@@ -180,7 +180,7 @@ function ProjectsScene() {
           ["Agentyc / Agent Sentinel", "Agent Runtime Security"],
           ["Guardiant Security", "AppSec & Threat Intelligence"],
           ["Atreides Framework", "AI Agent Architecture"],
-          ["epimetheus-core", "AST + LLM Secret Scanner"],
+          ["Epimetheus Red", "AI Security Testing Platform"],
           ["Agent Incident Tracker", "Public Incident Registry"],
         ].map(([title, tag]) => (
           <div key={title} className="sw-chip">
