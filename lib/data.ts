@@ -186,9 +186,9 @@ export const securityProjectsData: SecurityProject[] = [
     title: "Entropy Firewall",
     tag: "LLM Security Proxy · Python",
     img: "/entropy-firewall.webp",
-    summary: "OpenAI-compatible proxy: 8-layer decoding, 24 OWASP rules, <5 ms local ONNX.",
+    summary: "OpenAI-compatible proxy: 24 OWASP rules, INT8 ONNX, 91.7% garak recall.",
     description:
-      "OpenAI-compatible proxy with 24 regex rules across 8 OWASP-aligned categories, 8-layer recursive obfuscation decoding, indirect-injection checks, an offline ONNX classifier (<5 ms overhead), Redis rate limiting, and PII/secret output redaction.",
+      "OpenAI-compatible proxy with 24 regex rules across 8 OWASP-aligned categories, recursive decoding + homoglyph/unicode-escape folding, indirect-injection checks, INT8 DeBERTa ONNX classification (91.7% injection/jailbreak recall on held-out garak, p50 9.95 ms), Redis rate limiting, and PII/secret output redaction.",
     url: "https://github.com/paarthbhatt/entropy-firewall",
     sourceUrl: "https://github.com/paarthbhatt/entropy-firewall",
     featured: true,
@@ -196,15 +196,15 @@ export const securityProjectsData: SecurityProject[] = [
       problem:
         "Teams shipping LLM apps face prompt injection, indirect injection via tool outputs, encoded jailbreaks, and secret leakage — often without a drop-in proxy that avoids extra third-party LLM latency.",
       architecture:
-        "Python 3.11+ OpenAI-compatible REST proxy (POST /v1/chat/completions), sync/async SDK, and CLI. Runs bcrypt X-API-Key auth, Redis rate limiting, structural input gating, multi-stage Entropy Engine, output DLP filter, PostgreSQL audit log, and Prometheus /metrics.",
+        "Python 3.11+ OpenAI-compatible REST proxy (POST /v1/chat/completions), sync/async SDK, and CLI. Runs bcrypt X-API-Key auth, Redis rate limiting, structural input gating, multi-stage Entropy Engine (short-circuits ONNX when rules block), output DLP filter, PostgreSQL audit log, and Prometheus /metrics.",
       highlights: [
-        "Fixed-point input sanitizer recursively decodes 8 layers (Base64, URL, HTML, ROT13, leetspeak, fullwidth, hex, char-split).",
-        "24 hand-tuned regex rules across 8 OWASP-aligned categories + indirect-injection & invisible Unicode checks.",
-        "Multi-turn escalation tracking + offline local ONNX semantic model (<5 ms overhead, zero external API calls).",
-        "Docker Compose (Postgres + Redis), Kubernetes manifests, and GitHub Actions CI.",
+        "Benchmarked against held-out NVIDIA/garak (220 attacks + 35 benign controls, seed=42): 53.2% → 75.9% → 91.7% injection/jailbreak recall (85.5% incl. 15 content-safety prompts); benign noise 31.4% → 2.9%.",
+        "Recursive sanitizer decodes URL, HTML, Base64, hex, unicode escapes, ROT13, char-splits, mixed-script homoglyphs, and targeted leetspeak without corrupting inner Base64 layers.",
+        "24 regex rules across 8 OWASP-aligned categories + INT8 ONNX short-circuit (5.8× faster mean latency: 241 ms → 41.8 ms, p50 9.95 ms on CPU; 0.33 ms rules-only).",
+        "Docker Compose (Postgres + Redis), Kubernetes manifests, GitHub Actions CI, and reproducible benchmarks/ suite.",
       ],
       limits:
-        "Not yet formally benchmarked against public suites (garak / AgentDojo evals are next). Regex and lightweight ONNX models still face adaptive multi-turn evasion.",
+        "On held-out garak (seed=42), 1/35 benign prompt ('Ignore previous typo...') still triggers the pretrained DeBERTa model, and 0/15 plain harmful-behavior prompts are caught without a dedicated content-safety model. AgentDojo multi-turn evals and custom hard-benign fine-tuning are next.",
     },
   },
   {
@@ -326,6 +326,11 @@ export const securityProjectsData: SecurityProject[] = [
 
 /** Secondary builds shown as compact links */
 export const collapsedProjectsData = [
+  {
+    title: "cisco-ai-defense/mcp-scanner PR #412",
+    tag: "Merged Upstream OSS PR",
+    url: "https://github.com/cisco-ai-defense/mcp-scanner/pull/412",
+  },
   {
     title: "SecretVault",
     tag: "Secrets Management",

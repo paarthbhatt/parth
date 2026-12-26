@@ -114,6 +114,18 @@ const personJsonLd = {
   hasCredential: [
     {
       '@type': 'EducationalOccupationalCredential',
+      name: 'ICS Cybersecurity Risks, Vulnerabilities and Threats (3 courses)',
+      credentialCategory: 'certification',
+      recognizedBy: { '@type': 'Organization', name: 'CISA' },
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Junior Cybersecurity Analyst Career Path',
+      credentialCategory: 'certification',
+      recognizedBy: { '@type': 'Organization', name: 'Cisco' },
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
       name: 'CAISO — Certified AI Security Officer',
       credentialCategory: 'certification',
       recognizedBy: { '@type': 'Organization', name: 'CISO Network Academy' },

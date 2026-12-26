@@ -26,7 +26,7 @@ Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring inte
 | **Language** | TypeScript (Strict Mode) |
 | **UI & Styling** | Tailwind CSS v4 + 1,000-line Custom Animation System |
 | **Icons & Design** | Lucide React, Geist Sans, Geist Mono |
-| **State & Hooks** | React 18 (`useScrollReveal`, `useIsMobile`) |
+| **State & Hooks** | React 19 (`useScrollReveal`, `usePrefersReducedMotion`, `useModalA11y`) |
 | **Security Headers** | CSP, HSTS, X-Frame-Options, X-Content-Type-Options |
 | **Deployment** | Vercel (Production CI/CD) |
 
@@ -35,10 +35,15 @@ Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring inte
 ## 🚀 Featured Security Engineering Projects
 
 ### 🛡️ AI & Agentic Security
-- **[Entropy Firewall](https://github.com/paarthbhatt/entropy-firewall)** — Open-source LLM security firewall with pattern, semantic, multi-turn, indirect-injection, and output-safety layers.
+- **[Entropy Firewall](https://github.com/paarthbhatt/entropy-firewall)** — Open-source LLM security proxy benchmarked on held-out `NVIDIA/garak` (`53.2% → 75.9% → 91.7%` injection/jailbreak recall, `p50 9.95 ms` w/ INT8 ONNX short-circuit; [benchmarks](https://github.com/paarthbhatt/entropy-firewall/tree/main/benchmarks)).
 - **[Agentyc / Agent Sentinel](https://github.com/paarthbhatt/Agentyc)** — Security-focused runtime control plane for autonomous agents with policy checks, tenant-scoped telemetry, incidents, and investigation workflows.
-- **[Guardiant Security](https://guardiant-website.vercel.app/)** — AppSec and threat-intelligence surface for vulnerability monitoring and active defense workflows.
-- **[Atreides Framework](https://atreides-web-liard.vercel.app/)** — Agent execution architecture focused on long-context workflows, memory handling, and safer tool orchestration.
+- **[epimetheus-core](https://github.com/paarthbhatt/epimetheus-core)** — 3-stage secret scanner (regex → `tree-sitter` AST scoping → LLM classifier) mapped to CWE & OWASP LLM Top 10.
+- **[Agent Incident Tracker](https://paarthbhatt.github.io/agent-incident-tracker/)** — Primary-source-linked public registry of 10 documented AI-agent security incidents (RSS + CC BY 4.0 JSON).
+- **[Guardiant Security](https://github.com/paarthbhatt/Guardiant)** — Multi-agent CLI security scanner targeting recurring vulnerabilities in AI-generated code.
+- **[Atreides Framework](https://github.com/paarthbhatt/Atreides)** — Agent execution architecture focused on long-context memory compaction and safer tool orchestration.
+
+### 🤝 Upstream Open-Source Contributions
+- **[cisco-ai-defense/mcp-scanner#412](https://github.com/cisco-ai-defense/mcp-scanner/pull/412)** *(Merged, Dec 2026)* — Resolved prompt and resource display names consistently across `by_tool`, `by_analyzer`, `by_severity`, and `table` report views (+61 passing tests).
 
 ### 🛰️ Security Tooling
 - **[SecretVault](https://github.com/paarthbhatt/SecretVault)** — API-key management prototype exploring encrypted storage, access boundaries, and safer secret handling.
@@ -50,6 +55,7 @@ Some startup and private builds are intentionally not listed here. The public po
 
 ## ✍️ Write-ups & Technical Research
 
+- 🤖 **[I Broke Into an AI Employee's Brain — Here's What It Told Me](https://medium.com/@paarthbhatt37/i-broke-into-an-ai-employees-brain-here-s-what-it-told-me-9d3973785638)** (*Medium*) — End-to-end breakdown of exploiting an AI ticketing agent in HackTheAgent.
 - 📝 **[John the Ripper: The Basics](https://medium.com/@paarthbhatt37/tryhackme-john-the-ripper-the-basics-cyber-security-101-thm-1be625362fa3)** (*Medium*) — In-depth breakdown of NTLM/Shadow hash cracking, SSH private key breaking, and custom cracking rules.
 - 🎮 **["The Game" CTF Walkthrough](https://x.com/thatsparthbhatt/status/1929926261595316517)** (*X / Twitter*) — Reverse engineering a Godot Engine Tetris game to extract hidden flags via binary modding.
 
