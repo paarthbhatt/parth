@@ -1,7 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef, useCallback } from "react"
-import dynamic from "next/dynamic"
+import { useState, useEffect } from "react"
 import { Header } from "@/components/Header"
 import { RadarDotGrid } from "@/components/RadarDotGrid"
 import { CommandPalette } from "@/components/CommandPalette"
@@ -22,30 +21,13 @@ import { AchievementsSection } from "@/components/AchievementsSection"
 import { ContactSection } from "@/components/ContactSection"
 import { ContactModal } from "@/components/ContactModal"
 import { PitchModal } from "@/components/PitchModal"
-import { shouldReduceMotion } from "@/hooks/usePrefersReducedMotion"
-
-const ScrollWorld = dynamic(
-  () => import("@/components/ScrollWorld").then((m) => m.ScrollWorld),
-  { ssr: false }
-)
 
 export default function App() {
   const [isContactOpen, setIsContactOpen] = useState(false)
   const [isPitchOpen, setIsPitchOpen] = useState(false)
   const [isPaletteOpen, setIsPaletteOpen] = useState(false)
-  const [show3D, setShow3D] = useState(false)
-  const [portalState, setPortalState] = useState<"idle" | "closing" | "opening">("idle")
-  const [portalDir, setPortalDir] = useState<"to3d" | "toHero">("to3d")
   const [xrayOn, setXrayOn] = useState(false)
   const [isDark, setIsDark] = useState(true)
-  const transitionTimerRef = useRef<number[]>([])
-
-  useEffect(() => {
-    const timers = transitionTimerRef.current
-    return () => {
-      timers.forEach((id) => window.clearTimeout(id))
-    }
-  }, [])
 
   useEffect(() => {
     const updateTheme = () => {
@@ -91,65 +73,6 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey)
   }, [isPaletteOpen, isContactOpen, isPitchOpen])
 
-  const runPortal = useCallback((dir: "to3d" | "toHero", swap: () => void) => {
-    transitionTimerRef.current.forEach((id) => window.clearTimeout(id))
-    transitionTimerRef.current = []
-
-    if (shouldReduceMotion()) {
-      swap()
-      return
-    }
-
-    setPortalDir(dir)
-    // Phase 1: fast luminous warp-zoom out of the source space (no black blink)
-    setPortalState("closing")
-    const t1 = window.setTimeout(() => {
-      swap()
-      // Phase 2: iris shockwave settles cleanly onto destination space
-      setPortalState("opening")
-      const t2 = window.setTimeout(() => {
-        setPortalState("idle")
-      }, 480)
-      transitionTimerRef.current.push(t2)
-    }, 180)
-    transitionTimerRef.current.push(t1)
-  }, [])
-
-  const enter3D = useCallback(() => {
-    runPortal("to3d", () => {
-      try {
-        sessionStorage.removeItem("sw_seen")
-      } catch {
-        /* ignore */
-      }
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
-      setShow3D(true)
-    })
-  }, [runPortal])
-
-  const exit3D = useCallback(
-    (targetSectionId?: string) => {
-      runPortal("toHero", () => {
-        setShow3D(false)
-        // Wait for ScrollWorld/Lenis cleanup frame so native scroll resets reliably to exact top
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            if (targetSectionId) {
-              document
-                .getElementById(targetSectionId)
-                ?.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" })
-            } else {
-              document.documentElement.scrollTop = 0
-              document.body.scrollTop = 0
-              window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
-            }
-          })
-        })
-      })
-    },
-    [runPortal]
-  )
-
   return (
     <div className={`transition-colors duration-300 cursor-hacked ${isDark ? "dark" : ""}`}>
       <div className="relative min-h-screen bg-gradient-to-br from-slate-950 via-black to-slate-950 px-4 sm:px-6 lg:px-8 overflow-x-clip">
@@ -157,7 +80,7 @@ export default function App() {
         <div aria-hidden="true" className="aurora-backdrop fixed inset-0 z-0 pointer-events-none" />
         <div aria-hidden="true" className="grain-overlay fixed inset-0 z-0 pointer-events-none" />
         <RadarDotGrid />
-        {!show3D && <SectionRail />}
+        <SectionRail />
 
         <a
           href="#main-content"
@@ -166,29 +89,9 @@ export default function App() {
           Skip to main content
         </a>
 
-        <Header
-          introDone
-          show3D={show3D}
-          onToggle3D={() => (show3D ? exit3D() : enter3D())}
-          onOpenPalette={() => setIsPaletteOpen(true)}
-        />
+        <Header introDone onOpenPalette={() => setIsPaletteOpen(true)} />
 
-        {show3D && (
-          <div
-            className={`relative z-20 sw-layer-transition ${
-              portalState === "closing" ? "is-leaving" : portalState === "opening" ? "is-entering" : ""
-            }`}
-          >
-            <ScrollWorld onEnterTerminal={exit3D} />
-          </div>
-        )}
-
-        <div
-          id="main-terminal"
-          className={`relative z-10 pb-24 main-portal-wrap ${
-            portalState === "opening" && !show3D ? "is-arriving" : ""
-          } ${portalState === "closing" && !show3D ? "is-departing" : ""}`}
-        >
+        <div id="main-terminal" className="relative z-10 pb-24">
           <main id="main-content" className="pt-20 space-y-12 md:space-y-14">
             <HeroSection
               setIsPitchOpen={setIsPitchOpen}
@@ -211,28 +114,15 @@ export default function App() {
         <PitchModal isOpen={isPitchOpen} onClose={() => setIsPitchOpen(false)} />
         <XrayModeOverlay isOpen={xrayOn} onClose={() => setXrayOn(false)} />
         <SecretKeywords onToggleXray={() => setXrayOn((open) => !open)} />
-        {/* Luminous iris-warp transition shared between 3D flight and Hero (no black blink) */}
-        <div
-          aria-hidden="true"
-          data-dir={portalDir}
-          className={`sw-portal-veil ${portalState === "closing" ? "is-closing" : portalState === "opening" ? "is-opening" : ""}`}
-        >
-          <span className="sw-portal-ring" />
-          <span className="sw-portal-glow" />
-        </div>
-        {!show3D && (
-          <MagneticDock
-            show3D={show3D}
-            xrayOn={xrayOn}
-            onToggle3D={() => (show3D ? exit3D() : enter3D())}
-            onOpenPalette={() => setIsPaletteOpen(true)}
-            onToggleXray={() => setXrayOn((open) => !open)}
-          />
-        )}
+
+        <MagneticDock
+          xrayOn={xrayOn}
+          onOpenPalette={() => setIsPaletteOpen(true)}
+          onToggleXray={() => setXrayOn((open) => !open)}
+        />
         <CommandPalette
           isOpen={isPaletteOpen}
           onClose={() => setIsPaletteOpen(false)}
-          onLaunch3D={enter3D}
           onToggleXray={() => setXrayOn((open) => !open)}
           onOpenContact={() => setIsContactOpen(true)}
           onOpenPitch={() => setIsPitchOpen(true)}

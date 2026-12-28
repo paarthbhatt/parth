@@ -15,14 +15,12 @@ type CommandItem = {
 export function CommandPalette({
   isOpen,
   onClose,
-  onLaunch3D,
   onToggleXray,
   onOpenContact,
   onOpenPitch,
 }: {
   isOpen: boolean
   onClose: () => void
-  onLaunch3D: () => void
   onToggleXray?: () => void
   onOpenContact: () => void
   onOpenPitch: () => void
@@ -50,16 +48,6 @@ export function CommandPalette({
       { id: "achievements", label: "Achievements", group: "Navigate", hint: "#achievements", action: jump("achievements") },
       { id: "certifications", label: "Certifications", group: "Navigate", hint: "#certifications", action: jump("certifications") },
       { id: "contact", label: "Contact Section", group: "Navigate", hint: "#contact", action: jump("contact") },
-      {
-        id: "3d",
-        label: "Launch 3D ScrollWorld Mode",
-        group: "Actions",
-        hint: "WebGL",
-        action: () => {
-          onClose()
-          onLaunch3D()
-        },
-      },
       ...(onToggleXray
         ? [
             {
@@ -113,7 +101,7 @@ export function CommandPalette({
       { id: "thm", label: "TryHackMe", group: "Links", action: ext(socialLinks.tryhackme) },
       { id: "medium", label: "Medium Blog", group: "Links", action: ext(socialLinks.medium) },
     ]
-  }, [onClose, onLaunch3D, onToggleXray, onOpenContact, onOpenPitch, copied])
+  }, [onClose, onToggleXray, onOpenContact, onOpenPitch, copied])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()

@@ -8,7 +8,6 @@ import {
   FolderGit2,
   BookOpen,
   Mail,
-  Box,
   Search,
   ScanEye,
 } from "lucide-react"
@@ -28,15 +27,11 @@ type DockItem = {
  * Cosine-falloff scale tracks cursor X position across the glass pill.
  */
 export function MagneticDock({
-  show3D,
   xrayOn,
-  onToggle3D,
   onOpenPalette,
   onToggleXray,
 }: {
-  show3D: boolean
   xrayOn: boolean
-  onToggle3D: () => void
   onOpenPalette: () => void
   onToggleXray: () => void
 }) {
@@ -75,8 +70,7 @@ export function MagneticDock({
     { id: "projects", label: "Projects", icon: FolderGit2, action: jump("projects"), active: activeSec === "projects" },
     { id: "writeups", label: "Write-ups", icon: BookOpen, action: jump("writeups"), active: activeSec === "writeups" },
     { id: "contact", label: "Contact", icon: Mail, action: jump("contact"), active: activeSec === "contact" },
-    { id: "3d", label: show3D ? "Exit 3D" : "3D Mode", icon: Box, action: onToggle3D, active: show3D, dividerBefore: true },
-    { id: "palette", label: "Ctrl+K", icon: Search, action: onOpenPalette },
+    { id: "palette", label: "Ctrl+K", icon: Search, action: onOpenPalette, dividerBefore: true },
     { id: "xray", label: xrayOn ? "Exit X-Ray" : "X-Ray", icon: ScanEye, action: onToggleXray, active: xrayOn },
   ]
 
