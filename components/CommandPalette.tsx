@@ -43,6 +43,7 @@ export function CommandPalette({
       { id: "about", label: "About / whoami", group: "Navigate", hint: "#about", action: jump("about") },
       { id: "experience", label: "Experience (DRDO SAG)", group: "Navigate", hint: "#experience", action: jump("experience") },
       { id: "projects", label: "Selected Projects (Bento)", group: "Navigate", hint: "#projects", action: jump("projects") },
+      { id: "github", label: "GitHub Stats & Contributions", group: "Navigate", hint: "#github", action: jump("github") },
       { id: "writeups", label: "Write-ups", group: "Navigate", hint: "#writeups", action: jump("writeups") },
       { id: "skills", label: "Skills", group: "Navigate", hint: "#skills", action: jump("skills") },
       { id: "achievements", label: "Achievements", group: "Navigate", hint: "#achievements", action: jump("achievements") },
@@ -163,7 +164,7 @@ export function CommandPalette({
               setQuery(e.target.value)
               setActive(0)
             }}
-            placeholder="Jump to section, open resume, launch 3D mode…"
+            placeholder="Jump to section, open resume, toggle X-Ray…"
             className="flex-1 bg-transparent font-mono text-sm text-emerald-100 placeholder:text-gray-500 focus:outline-none"
           />
           <button

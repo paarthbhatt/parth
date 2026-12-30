@@ -1,3 +1,4 @@
+import { CipherText } from "./CipherText"
 import { ParticleWordmark } from "./ParticleWordmark"
 import { HorizontalSlider } from "./HorizontalSlider"
 import { certificationsHighlight, certificationsOther } from "../lib/data"
@@ -13,9 +14,12 @@ export function CertificationsSection() {
       className="relative overflow-hidden py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-transparent"
     >
       <div className="container mx-auto max-w-6xl relative z-10">
-        <h2 id="certifications-heading" className="sr-only">
-          Certifications
-        </h2>
+        <div className="scroll-reveal">
+          <h2 id="certifications-heading" className="text-lg sm:text-xl font-bold font-mono text-emerald-400 mb-6 border-b border-emerald-500/20 pb-3">
+            <span className="text-emerald-600 mr-1" aria-hidden="true">$</span>
+            <CipherText text="certifications" />
+          </h2>
+        </div>
         <div className="scroll-reveal text-center mb-6">
           <ParticleWordmark text="CERTIFICATIONS" />
         </div>

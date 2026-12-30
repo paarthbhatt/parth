@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react"
 
 const RAIL_SECTIONS = [
-  { id: "hero", label: "01", name: "Hero" },
-  { id: "about", label: "02", name: "About" },
-  { id: "experience", label: "03", name: "Experience" },
-  { id: "projects", label: "04", name: "Projects" },
+  { id: "hero", label: "00", name: "Hero" },
+  { id: "about", label: "01", name: "About" },
+  { id: "experience", label: "02", name: "Experience" },
+  { id: "projects", label: "03", name: "Projects" },
+  { id: "github", label: "04", name: "GitHub" },
   { id: "writeups", label: "05", name: "Write-ups" },
   { id: "skills", label: "06", name: "Skills" },
   { id: "achievements", label: "07", name: "Wins" },

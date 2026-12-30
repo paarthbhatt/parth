@@ -133,13 +133,16 @@ export function ProjectsSection() {
       className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden"
     >
       <div className="container mx-auto max-w-6xl space-y-6 relative z-10">
+        <div className="scroll-reveal">
+          <h2 id="projects-heading" className="text-lg sm:text-xl font-bold font-mono text-emerald-400 border-b border-emerald-500/20 pb-3">
+            <span className="text-emerald-600 mr-1" aria-hidden="true">$</span>
+            <CipherText text="projects" />
+          </h2>
+        </div>
+
         <div className="text-center">
           <ParticleWordmark text="PROJECTS" />
         </div>
-
-        <h2 id="projects-heading" className="sr-only">
-          Projects
-        </h2>
 
         <div className="scroll-reveal delay-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
           {orderIndices.map((dataIdx, slot) => {
@@ -177,10 +180,6 @@ export function ProjectsSection() {
               <ArrowUpRight className="w-3 h-3 text-gray-600" aria-hidden="true" />
             </a>
           ))}
-        </div>
-
-        <div className="hidden">
-          <CipherText text="projects" />
         </div>
       </div>
 

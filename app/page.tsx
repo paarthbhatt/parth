@@ -13,6 +13,7 @@ import { LandscapeAssembly } from "@/components/LandscapeAssembly"
 import { HeroSection } from "@/components/HeroSection"
 import { AboutSection } from "@/components/AboutSection"
 import { ProjectsSection } from "@/components/ProjectsSection"
+import { GitHubSection } from "@/components/GitHubSection"
 import { WriteupsSection } from "@/components/WriteupsSection"
 import { ExperienceSection } from "@/components/ExperienceSection"
 import { SkillsSection } from "@/components/SkillsSection"
@@ -101,6 +102,7 @@ export default function App() {
             <AboutSection />
             <ExperienceSection />
             <ProjectsSection />
+            <GitHubSection />
             <WriteupsSection />
             <SkillsSection />
             <AchievementsSection />

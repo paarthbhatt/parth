@@ -17,9 +17,10 @@ function timeAgo(iso: string): string {
 }
 
 /**
- * Live Bento data tiles pulling real-time status from:
- * 1) GitHub public API (most recently pushed repos)
- * 2) agent-incident-tracker/incidents.json (live registry count & latest entry)
+ * Live Bento data tiles pulling real-time status from same-origin API routes:
+ * 1) /api/github (most recently pushed repos, server-cached)
+ * 2) /api/incidents (agent-incident-tracker count & latest entry, server-cached)
+ * Proxied server-side so the browser stays under strict `connect-src 'self'`.
  * Fails gracefully with accurate static fallbacks if rate-limited/offline.
  */
 export function LiveTelemetryTiles() {
@@ -33,14 +34,13 @@ export function LiveTelemetryTiles() {
   useEffect(() => {
     const ac = new AbortController()
 
-    fetch("https://api.github.com/users/paarthbhatt/repos?sort=pushed&per_page=4", {
-      signal: ac.signal,
-    })
+    fetch("/api/github", { signal: ac.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        const list = Array.isArray(data?.recentRepos) ? data.recentRepos : null
+        if (list && list.length > 0) {
           setRepos(
-            data.slice(0, 3).map((d) => ({
+            list.slice(0, 3).map((d: RepoSnap) => ({
               name: String(d.name),
               pushed_at: String(d.pushed_at),
               html_url: String(d.html_url),
@@ -51,21 +51,14 @@ export function LiveTelemetryTiles() {
       })
       .catch(() => {})
 
-    fetch("https://paarthbhatt.github.io/agent-incident-tracker/incidents.json", {
-      signal: ac.signal,
-    })
+    fetch("/api/incidents", { signal: ac.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        const list = Array.isArray(data?.incidents) ? data.incidents : Array.isArray(data) ? data : null
-        if (list && list.length > 0) {
-          const sorted = [...list].sort((a, b) =>
-            String(b.disclosure_date || b.date || "").localeCompare(String(a.disclosure_date || a.date || ""))
-          )
-          const top = sorted[0]
+        if (data && typeof data.count === "number") {
           setIncidents({
-            count: list.length,
-            latestTitle: String(top?.title || top?.name || "Latest documented agent incident"),
-            latestDate: String(top?.disclosure_date || top?.date || "Primary source"),
+            count: data.count,
+            latestTitle: String(data.latestTitle || "Latest documented agent incident"),
+            latestDate: String(data.latestDate || "Primary source"),
           })
         }
       })

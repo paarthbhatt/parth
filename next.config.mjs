@@ -1,39 +1,15 @@
 /** @type {import('next').NextConfig} */
 
-const isDev = process.env.NODE_ENV === 'development'
-
 /**
- * Content-Security-Policy.
+ * Security headers applied to every route.
  *
- * `script-src` still carries 'unsafe-inline' because Next.js App Router inlines
- * its hydration payload as <script> tags. Removing it requires a per-request
- * nonce from middleware, and reading that nonce in the layout opts the whole
- * route out of static rendering. For a static portfolio with no user input,
- * trading edge-cached HTML for that is a bad deal -- but see README if you want
- * the strict-dynamic setup instead.
- *
- * 'unsafe-eval' is dev-only: it's needed for React Fast Refresh and source maps,
- * never in production.
+ * Content-Security-Policy is generated per request in `middleware.ts` with a
+ * cryptographic nonce so `script-src` no longer needs `'unsafe-inline'`.
+ * No `Access-Control-Allow-Origin` header is set here so HTML responses stay
+ * same-origin by default.
  */
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
-  // React writes component `style` props out as inline style attributes.
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
-  "font-src 'self'",
-  "connect-src 'self' https://*.vercel-insights.com https://*.vercel-analytics.com",
-  // Nothing on this site is embedded, submitted, or plugin-based.
-  "frame-ancestors 'none'",
-  "frame-src 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "manifest-src 'self'",
-  'upgrade-insecure-requests',
-].join('; ')
 
-/** A static portfolio needs none of these device APIs. */
+/** A portfolio site needs none of these device APIs. */
 const permissionsPolicy = [
   'accelerometer=()',
   'autoplay=()',
@@ -103,10 +79,6 @@ const nextConfig = {
           {
             key: 'Cross-Origin-Resource-Policy',
             value: 'same-origin',
-          },
-          {
-            key: 'Content-Security-Policy',
-            value: csp,
           },
         ],
       },
