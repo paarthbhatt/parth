@@ -13,12 +13,14 @@ import { LandscapeAssembly } from "@/components/LandscapeAssembly"
 import { HeroSection } from "@/components/HeroSection"
 import { AboutSection } from "@/components/AboutSection"
 import { ProjectsSection } from "@/components/ProjectsSection"
+import { OwaspMatrixSection } from "@/components/OwaspMatrixSection"
 import { GitHubSection } from "@/components/GitHubSection"
 import { WriteupsSection } from "@/components/WriteupsSection"
 import { ExperienceSection } from "@/components/ExperienceSection"
 import { SkillsSection } from "@/components/SkillsSection"
 import { CertificationsSection } from "@/components/CertificationsSection"
 import { AchievementsSection } from "@/components/AchievementsSection"
+import { SecurityPostureCard } from "@/components/SecurityPostureCard"
 import { ContactSection } from "@/components/ContactSection"
 import { ContactModal } from "@/components/ContactModal"
 import { PitchModal } from "@/components/PitchModal"
@@ -102,11 +104,13 @@ export default function App() {
             <AboutSection />
             <ExperienceSection />
             <ProjectsSection />
+            <OwaspMatrixSection />
             <GitHubSection />
             <WriteupsSection />
             <SkillsSection />
             <AchievementsSection />
             <CertificationsSection />
+            <SecurityPostureCard />
             <ContactSection />
           </main>
           <LandscapeAssembly />

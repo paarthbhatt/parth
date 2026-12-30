@@ -43,11 +43,13 @@ export function CommandPalette({
       { id: "about", label: "About / whoami", group: "Navigate", hint: "#about", action: jump("about") },
       { id: "experience", label: "Experience (DRDO SAG)", group: "Navigate", hint: "#experience", action: jump("experience") },
       { id: "projects", label: "Selected Projects (Bento)", group: "Navigate", hint: "#projects", action: jump("projects") },
+      { id: "owasp", label: "OWASP LLM Top 10 (2025) Matrix", group: "Navigate", hint: "#owasp", action: jump("owasp") },
       { id: "github", label: "GitHub Stats & Contributions", group: "Navigate", hint: "#github", action: jump("github") },
       { id: "writeups", label: "Write-ups", group: "Navigate", hint: "#writeups", action: jump("writeups") },
       { id: "skills", label: "Skills", group: "Navigate", hint: "#skills", action: jump("skills") },
       { id: "achievements", label: "Achievements", group: "Navigate", hint: "#achievements", action: jump("achievements") },
-      { id: "certifications", label: "Certifications", group: "Navigate", hint: "#certifications", action: jump("certifications") },
+      { id: "certifications", label: "Certifications (Radar + Track)", group: "Navigate", hint: "#certifications", action: jump("certifications") },
+      { id: "posture", label: "Live Security Posture Self-Audit", group: "Navigate", hint: "#posture", action: jump("posture") },
       { id: "contact", label: "Contact Section", group: "Navigate", hint: "#contact", action: jump("contact") },
       ...(onToggleXray
         ? [

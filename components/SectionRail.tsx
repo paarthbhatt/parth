@@ -7,12 +7,14 @@ const RAIL_SECTIONS = [
   { id: "about", label: "01", name: "About" },
   { id: "experience", label: "02", name: "Experience" },
   { id: "projects", label: "03", name: "Projects" },
-  { id: "github", label: "04", name: "GitHub" },
-  { id: "writeups", label: "05", name: "Write-ups" },
-  { id: "skills", label: "06", name: "Skills" },
-  { id: "achievements", label: "07", name: "Wins" },
-  { id: "certifications", label: "08", name: "Certs" },
-  { id: "contact", label: "09", name: "Contact" },
+  { id: "owasp", label: "04", name: "OWASP LLM" },
+  { id: "github", label: "05", name: "GitHub" },
+  { id: "writeups", label: "06", name: "Write-ups" },
+  { id: "skills", label: "07", name: "Skills" },
+  { id: "achievements", label: "08", name: "Wins" },
+  { id: "certifications", label: "09", name: "Certs" },
+  { id: "posture", label: "10", name: "Posture" },
+  { id: "contact", label: "11", name: "Contact" },
 ]
 
 /**

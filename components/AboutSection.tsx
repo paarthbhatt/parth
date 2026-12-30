@@ -1,3 +1,5 @@
+"use client"
+
 import { CipherText } from "./CipherText"
 import { FirewallShieldCanvas } from "./FirewallShieldCanvas"
 import { useScrollReveal } from "../hooks/useScrollReveal"

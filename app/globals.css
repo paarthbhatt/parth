@@ -1024,3 +1024,49 @@ body.xray-active [data-nh-node]::after {
   20% { box-shadow: inset 0 0 0 1.5px rgba(34, 211, 238, 0.8), 0 0 36px rgba(34, 211, 238, 0.28); }
   100% { box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0), 0 0 0 rgba(34, 211, 238, 0); }
 }
+
+/* ---- Perforated Trophy Ticket Stubs ---- */
+
+.ticket-notch {
+  position: absolute;
+  bottom: 43px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #020617;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.ticket-notch-left {
+  left: -8px;
+}
+
+.ticket-notch-right {
+  right: -8px;
+}
+
+/* ---- Declassified Case File Redaction Bar ---- */
+
+.redacted-bar {
+  position: relative;
+  display: inline-block;
+  color: transparent !important;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 23, 42, 0.95) 0px,
+    rgba(15, 23, 42, 0.95) 4px,
+    rgba(16, 185, 129, 0.28) 4px,
+    rgba(16, 185, 129, 0.28) 5px
+  );
+  border-radius: 4px;
+  padding: 2px 6px;
+  user-select: none;
+}
+
+.group:hover .redacted-bar,
+.group:focus-visible .redacted-bar {
+  color: #67e8f9 !important;
+  background: transparent;
+}
