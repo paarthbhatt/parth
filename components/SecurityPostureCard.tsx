@@ -208,7 +208,7 @@ export function SecurityPostureCard() {
                 summary: "—",
                 detail: "Waiting for HEAD response",
               }))).map((c) => (
-                <div key={c.id} className="bg-slate-950/95 p-4 flex flex-col justify-between gap-2">
+                <div key={c.id} className="bg-slate-950/95 p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2">
                   <div className="flex items-start justify-between gap-2">
                     <span className="text-[11px] font-bold text-gray-200 leading-snug">
                       {c.header}

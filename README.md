@@ -2,19 +2,21 @@
 
 > **Security Engineer & AI Systems Builder** | **Former Cybersecurity Intern @ DRDO (SAG)** | **4× Hackathon Winner** | **Top 6% TryHackMe**
 
-Live Portfolio: [https://parthbhatt.tech](https://parthbhatt.tech)
+Live Portfolio: [https://www.parthbhatt.tech](https://www.parthbhatt.tech)
 
 ---
 
 ## 📌 Overview
 
-This repository contains the source code for my cybersecurity and AI-systems portfolio, built using **Next.js 15 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
+Cybersecurity and AI-systems portfolio built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring interactive terminal boot sequences, Matrix code rain, CRT scanline overlays, responsive visual telemetry, and custom cursor spotlight effects — this platform highlights my work in:
+Features a hardened hacker-terminal design paired with live proof-of-work telemetry:
 
-- **LLM security and agent runtime controls** (Entropy Firewall, Agentyc / Agent Sentinel)
-- **Security infrastructure and developer tooling** (SecretVault, WHOIS Lookup CLI)
-- **Application security and web penetration testing** (DRDO SAG internship and independent research)
+- **Per-request nonce-based CSP** (`middleware.ts`) — zero `'unsafe-inline'` in `script-src`, no wildcard CORS on HTML, and a live browser **Security Posture Self-Audit** (`$ security-posture`).
+- **Real-time GitHub stats & 365-day contribution heatmap** (`$ github`) proxied server-side via `/api/github` (REST + optional GraphQL via `GITHUB_TOKEN`, keeping `connect-src 'self'`).
+- **Interactive OWASP LLM Top 10 (2025 / v2.0) coverage matrix** (`$ owasp-llm`) mapped candidly to shipped controls and roadmap gaps.
+- **Interactive Skills ↔ Projects cross-filter** (`$ skills`) tying claimed skills directly to repos, upstream PRs, and internships.
+- **Synchronized Certifications Radar + Constellation + Circuit / Metro Chrono-Track** (`$ certifications`), **Podium Bento + Trophy Ticket Stubs** (`$ achievements`), **Declassified Case Files**, **scroll-linked Experience timeline spine**, and a lightweight **`cobe` v2 dotted 3D globe** in Contact.
 
 ---
 
@@ -22,12 +24,11 @@ Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring inte
 
 | Domain | Technologies |
 |---|---|
-| **Framework** | Next.js 15 (App Router) |
+| **Framework** | Next.js 15 (App Router, Dynamic SSR for CSP nonces) |
 | **Language** | TypeScript (Strict Mode) |
-| **UI & Styling** | Tailwind CSS v4 + 1,000-line Custom Animation System |
-| **Icons & Design** | Lucide React, Geist Sans, Geist Mono |
-| **State & Hooks** | React 19 (`useScrollReveal`, `usePrefersReducedMotion`, `useModalA11y`) |
-| **Security Headers** | CSP, HSTS, X-Frame-Options, X-Content-Type-Options |
+| **UI & Visuals** | Tailwind CSS v4, single-quad WebGL GLSL shader, `cobe` v2 globe, custom SVG data visualizations |
+| **Icons & Type** | Lucide React, Geist Sans, Geist Mono |
+| **Security Headers** | Nonce-based CSP (`middleware.ts`), HSTS Preload, XFO `DENY`, `nosniff`, COOP/CORP, locked `Permissions-Policy`, RFC 9116 `security.txt` |
 | **Deployment** | Vercel (Production CI/CD) |
 
 ---
@@ -49,86 +50,69 @@ Designed with a high-fidelity **"Hacker Terminal"** aesthetic — featuring inte
 - **[SecretVault](https://github.com/paarthbhatt/SecretVault)** — API-key management prototype exploring encrypted storage, access boundaries, and safer secret handling.
 - **[WHOIS Lookup CLI](https://github.com/paarthbhatt/Whois-Lookup-Terminal-Tool)** — Parallelized Python CLI for bulk domain WHOIS lookups and threat intel parsing.
 
-Some startup and private builds are intentionally not listed here. The public portfolio only links work that is available for a recruiter to inspect.
-
----
-
-## ✍️ Write-ups & Technical Research
-
-- 🤖 **[I Broke Into an AI Employee's Brain — Here's What It Told Me](https://medium.com/@paarthbhatt37/i-broke-into-an-ai-employees-brain-here-s-what-it-told-me-9d3973785638)** (*Medium*) — End-to-end breakdown of exploiting an AI ticketing agent in HackTheAgent.
-- 📝 **[John the Ripper: The Basics](https://medium.com/@paarthbhatt37/tryhackme-john-the-ripper-the-basics-cyber-security-101-thm-1be625362fa3)** (*Medium*) — In-depth breakdown of NTLM/Shadow hash cracking, SSH private key breaking, and custom cracking rules.
-- 🎮 **["The Game" CTF Walkthrough](https://x.com/thatsparthbhatt/status/1929926261595316517)** (*X / Twitter*) — Reverse engineering a Godot Engine Tetris game to extract hidden flags via binary modding.
-
 ---
 
 ## 📁 Repository Structure
 
 ```
 parth/
+├── middleware.ts             # Per-request CSP nonce generation & header enforcement
 ├── app/
-│   ├── globals.css          # Master stylesheet (animations, CRT overlays, scanlines)
-│   ├── layout.tsx           # Root layout (Fonts, ScrollProgress, CursorGlow, Metadata)
-│   └── page.tsx             # Main page controller (state, dark mode, intro sequence)
+│   ├── api/
+│   │   ├── github/route.ts   # Server-side GitHub REST/GraphQL + contributions proxy
+│   │   └── incidents/route.ts# Server-side agent-incident-tracker feed proxy
+│   ├── globals.css           # Master stylesheet & animations
+│   ├── layout.tsx            # Async root layout reading x-nonce for JSON-LD + metadata
+│   └── page.tsx              # Main portfolio page assembling all sections
 │
 ├── components/
-│   ├── HackerBootSequence   # Terminal boot intro with ASCII banner & Matrix rain
-│   ├── HeroSection          # Hero viewport with avatar, gradient name, rotating text
-│   ├── AboutSection         # DRDO SAG profile & security-engineer identity
-│   ├── ProjectsSection      # Selected public builds & supporting work
-│   ├── WriteupsSection      # Technical write-ups & CTF analysis showcase
-│   ├── ExperienceSection    # Timeline log of DRDO SAG, Cisco, & tech roles
-│   ├── CertificationsSection# 2-Tier certification layout (Highlight vs Badges)
-│   ├── AchievementsSection  # Hackathon trophies (GDG Cloud 2nd Place, CodeNest)
-│   ├── ContactSection       # Contact interface + CTF profile badges
-│   ├── TerminalStrip        # Section header chrome with animated scan sweep
-│   ├── ScrollProgress       # Floating progress bar with comet tip
-│   └── CursorGlow           # Cursor-following radial spotlight overlay
+│   ├── HeroSection           # Live IST clock, A+ CSP badge, proof strip, GLSL backdrop, ctOS portrait
+│   ├── AboutSection          # DRDO SAG profile & FirewallShieldCanvas
+│   ├── ExperienceSection     # Scroll-linked timeline spine with trace telemetry
+│   ├── ProjectsSection       # Bento project grid + Declassified Case File drawer
+│   ├── OwaspMatrixSection    # Interactive OWASP LLM Top 10 (2025) coverage matrix
+│   ├── GitHubSection         # Live KPI tiles, 365-day contribution heatmap, top languages
+│   ├── WriteupsSection       # Technical write-ups styled as Case Files
+│   ├── SkillsSection         # Interactive Skills ↔ Projects cross-filter
+│   ├── AchievementsSection   # Podium bento card (GLSL sheen) + perforated ticket stubs
+│   ├── CertificationsSection # Synchronized Security Radar + Constellation + Chrono-Track
+│   ├── SecurityPostureCard   # Live HEAD self-audit grading response headers in-browser
+│   ├── ContactSection        # Contact card, morphing copy button, & cobe v2 3D globe
+│   ├── CobeGlobe             # ~5 kB interactive dotted WebGL globe with arcs
+│   ├── GlslShaderSurface     # Single-quad WebGL fragment shader overlay
+│   ├── CommandPalette        # Ctrl+K / `/` navigation & action palette
+│   └── XrayModeOverlay       # Ctrl+Shift+X blueprint & header inspector
 │
-├── hooks/
-│   └── useScrollReveal.ts   # IntersectionObserver driver for smooth reveal effects
-│
+├── hooks/                    # useScrollReveal, usePrefersReducedMotion, useModalA11y
 ├── lib/
-│   ├── data.ts              # Centralized single source of truth for portfolio data
-│   └── site.ts              # Canonical public domain used by metadata and SEO routes
-│
-├── public/                  # Project preview screenshots & static assets
-├── next.config.mjs          # Hardened Next.js security headers & config
-├── package.json             # Dependencies & scripts
-└── tsconfig.json            # TypeScript configuration
+│   ├── data.ts               # Centralized portfolio content
+│   └── site.ts               # Canonical origin for metadata, robots, sitemap, JSON-LD
+├── public/.well-known/security.txt
+└── next.config.mjs           # Security headers (HSTS, XFO, XCTO, COOP/CORP, Permissions-Policy)
 ```
 
 ---
 
 ## 🛠️ Getting Started
 
-### Prerequisites
-
-- Node.js (v18.x or later)
-- npm (Package Manager)
-
-### Installation & Development
-
 ```bash
-# Clone the repository
 git clone https://github.com/paarthbhatt/parth.git
 cd parth
-
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Production Build
+Optional environment variable:
+- `GITHUB_TOKEN` — read-only GitHub token to switch `/api/github` from the public contributions endpoint to GitHub GraphQL (higher rate limit + exact private activity if enabled).
+
+### Verification
 
 ```bash
-# Generate optimized production build
+npm run typecheck
+npm run lint
 npm run build
-
-# Start production server
 npm run start
 ```
 
@@ -136,18 +120,8 @@ npm run start
 
 ## 🔒 Security Headers & Hardening
 
-Configured directly in `next.config.mjs`:
-
-```javascript
-headers: [
-  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
-  { key: 'X-XSS-Protection', value: '0' },
-  { key: 'X-Frame-Options', value: 'DENY' },
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Content-Security-Policy', value: "..." }
-]
-```
+- **Dynamic (`middleware.ts`):** per-request `Content-Security-Policy` with cryptographic `'nonce-...'` on `script-src` (zero `'unsafe-inline'`), strict `connect-src 'self'`, and removal of `Access-Control-Allow-Origin` on HTML responses.
+- **Static (`next.config.mjs`):** `Strict-Transport-Security` (`max-age=63072000; includeSubDomains; preload`), `X-XSS-Protection: 0`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and locked `Permissions-Policy`.
 
 ---
 

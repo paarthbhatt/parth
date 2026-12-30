@@ -247,7 +247,7 @@ export function CertificationsSection() {
                       x={lbl.x}
                       y={lbl.y + 3}
                       textAnchor="middle"
-                      fontSize="9"
+                      fontSize="10"
                       fill="#94a3b8"
                       className="uppercase tracking-wider"
                     >
@@ -348,7 +348,7 @@ export function CertificationsSection() {
                     <text
                       textAnchor="middle"
                       dy="3"
-                      fontSize={meta.code.length > 6 ? "7.2" : "8"}
+                      fontSize={meta.code.length > 6 ? "8" : "9"}
                       fontWeight="700"
                       fill={selected ? "#f8fafc" : isAi ? "#67e8f9" : "#6ee7b7"}
                     >
@@ -464,7 +464,7 @@ export function CertificationsSection() {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" aria-hidden="true" />
               <span className="text-emerald-300 font-bold">2025 · Core</span>
             </div>
-            <div className="relative flex items-center justify-between gap-2 py-2 overflow-x-auto">
+            <div className="relative flex items-center justify-between gap-2 py-2 -mx-1 px-1 overflow-x-auto">
               <span aria-hidden="true" className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-emerald-500/35 via-emerald-400/75 to-emerald-500/35" />
               {coreTrack.map((m) => {
                 const selected = m.id === selectedId
@@ -473,7 +473,7 @@ export function CertificationsSection() {
                     key={m.id}
                     type="button"
                     onClick={() => setSelectedId(m.id)}
-                    className="relative z-10 flex flex-col items-center gap-1.5 min-w-[78px] group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400 rounded px-1"
+                    className="relative z-10 flex flex-col items-center gap-1.5 min-w-[68px] sm:min-w-[78px] group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400 rounded px-1"
                   >
                     <span
                       className={`w-3.5 h-3.5 rounded-full border-2 transition-all ${
@@ -497,7 +497,7 @@ export function CertificationsSection() {
               <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" aria-hidden="true" />
               <span className="text-cyan-300 font-bold">2026 · AI Sec</span>
             </div>
-            <div className="relative flex items-center justify-between gap-2 py-2 overflow-x-auto">
+            <div className="relative flex items-center justify-between gap-2 py-2 -mx-1 px-1 overflow-x-auto">
               <span aria-hidden="true" className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-cyan-500/35 via-cyan-400/80 to-cyan-500/35" />
               {aiTrack.map((m) => {
                 const selected = m.id === selectedId
@@ -506,7 +506,7 @@ export function CertificationsSection() {
                     key={m.id}
                     type="button"
                     onClick={() => setSelectedId(m.id)}
-                    className="relative z-10 flex flex-col items-center gap-1.5 min-w-[78px] group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded px-1"
+                    className="relative z-10 flex flex-col items-center gap-1.5 min-w-[68px] sm:min-w-[78px] group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400 rounded px-1"
                   >
                     <span
                       className={`w-3.5 h-3.5 rounded-full border-2 transition-all ${

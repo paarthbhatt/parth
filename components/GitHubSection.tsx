@@ -130,12 +130,12 @@ export function GitHubSection() {
 
           {/* 4 KPI Stat Tiles */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
-            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-4">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-400/90 mb-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-3 sm:p-4">
+              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-400/90 mb-1.5 sm:mb-2">
                 <Activity className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Contributions (1y)</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+              <div className="text-xl sm:text-3xl font-black bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
                 {data ? data.totalContributions.toLocaleString() : error ? "—" : "…"}
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
@@ -143,12 +143,12 @@ export function GitHubSection() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-4">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-cyan-400/90 mb-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-3 sm:p-4">
+              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-cyan-400/90 mb-1.5 sm:mb-2">
                 <Flame className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Current Streak</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-cyan-300">
+              <div className="text-xl sm:text-3xl font-black text-cyan-300">
                 {data ? `${data.currentStreak}d` : error ? "—" : "…"}
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
@@ -156,12 +156,12 @@ export function GitHubSection() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-4">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-400/90 mb-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-3 sm:p-4">
+              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-400/90 mb-1.5 sm:mb-2">
                 <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Public Repos</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-gray-100">
+              <div className="text-xl sm:text-3xl font-black text-gray-100">
                 {data ? data.publicRepos : error ? "—" : "…"}
               </div>
               <p className="text-[11px] text-gray-400 mt-1 inline-flex items-center gap-2">
@@ -180,12 +180,12 @@ export function GitHubSection() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-4">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-cyan-400/90 mb-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-slate-950/75 backdrop-blur-md p-3 sm:p-4">
+              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-cyan-400/90 mb-1.5 sm:mb-2">
                 <Users className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Followers</span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-gray-100">
+              <div className="text-xl sm:text-3xl font-black text-gray-100">
                 {data ? data.followers : error ? "—" : "…"}
               </div>
               <p className="text-[11px] text-gray-400 mt-1">

@@ -43,7 +43,7 @@ export function ContactSection() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs sm:text-sm">
                 <a
                   href={`mailto:${contactInfo.email}`}
-                  className="inline-flex items-center gap-2 text-emerald-300 hover:text-cyan-200 transition-colors"
+                  className="inline-flex items-center gap-2 text-emerald-300 hover:text-cyan-200 transition-colors break-all"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   {contactInfo.email}

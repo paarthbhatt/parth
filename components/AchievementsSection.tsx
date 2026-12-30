@@ -159,7 +159,7 @@ export function AchievementsSection() {
               </div>
 
               {/* Dashed tear line + stub metadata */}
-              <div className="border-t border-dashed border-emerald-500/25 bg-black/45 px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
+              <div className="border-t border-dashed border-emerald-500/25 bg-black/45 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5">
                 <div className="min-w-0">
                   {"links" in a && a.links ? (
                     <div className="flex flex-wrap gap-3 text-[10px] text-cyan-300">
